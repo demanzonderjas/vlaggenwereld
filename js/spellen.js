@@ -263,6 +263,12 @@
         stop();
         return raak(uitkomst.precies ? "" : `Zo schrijf je het: <strong>${land.naam}</strong>`);
       }
+      // Vlaggen die bijna gelijk zijn (Monaco en Indonesië): de naam van de tweeling telt ook
+      const tweeling = LANDEN.find((l) => l.code !== land.code && isTweeling(l.code, land.code) && Spelling.vergelijk(tekst, l.code).goed);
+      if (tweeling) {
+        stop();
+        return raak(`Ook goed! ${tweeling.naam} heeft bijna dezelfde vlag. Deze is van <strong>${land.naam}</strong>.`);
+      }
       pogingen++;
       mis(uitkomst.ander ? `${opCode.get(uitkomst.ander).naam} is een ander land. Probeer nog eens!` : "Nog niet goed. Probeer nog eens!");
       if (pogingen >= 2 && hulp === 0) toonHulp();
