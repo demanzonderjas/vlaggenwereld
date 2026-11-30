@@ -18,7 +18,7 @@ Open daarna op de iPad in Safari `http://<naam-van-de-mac>.local:8080`. De naam 
 
 **Online:** het spel staat op https://vlaggenwereld.vercel.app. Na de eerste keer werkt het daar ook zonder internet.
 
-Na een wijziging zet je de nieuwe versie online met:
+De code staat op https://github.com/demanzonderjas/vlaggenwereld. Elke push naar `main` gaat vanzelf online via Vercel. Zonder GitHub kan het ook met de hand:
 
 ```bash
 vercel deploy --prod
