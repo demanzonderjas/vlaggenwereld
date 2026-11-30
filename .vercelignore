@@ -1,0 +1,7 @@
+# Alleen het spel zelf gaat online, niet de ontwikkelbestanden
+.claude
+tools
+README.md
+.env*
+.vercel
+.gitignore

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="nl">
+<meta charset="utf-8">
+<title>Alle tekeningen</title>
+<style>
+  body { margin: 8px; font: 11px system-ui; background: #fff8ec; display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+  figure { margin: 0; text-align: center; background: #fff; border-radius: 8px; padding: 3px; }
+  svg { width: 100%; aspect-ratio: 1; }
+</style>
+<body>
+<script src="../js/tekeningen.js"></script>
+<script>
+  const welke = new URLSearchParams(location.search).get("welke") || "dieren";
+  for (const n of Teken[welke]) {
+    const f = document.createElement("figure");
+    try { f.innerHTML = Teken[welke === "dieren" ? "dier" : "eten"](n) + n; } catch (e) { f.textContent = n + " " + e.message; }
+    document.body.append(f);
+  }
+</script>
+</body>
+</html>
