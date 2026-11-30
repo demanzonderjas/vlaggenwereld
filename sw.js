@@ -2,7 +2,7 @@
 self.window = self;
 importScripts("js/data/countries.js");
 
-const CACHE = "vlaggenwereld-4";
+const CACHE = "vlaggenwereld-5";
 const BESTANDEN = [
   "./", "index.html", "css/stijl.css", "manifest.webmanifest",
   "js/data/countries.js", "js/data/map.js", "js/projectie.js", "js/opslag.js",

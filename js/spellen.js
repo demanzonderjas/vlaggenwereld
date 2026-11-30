@@ -358,12 +358,30 @@
 
   const past = (spelId, land) => spelId !== "letters" || letters(land.naam).length <= MAX_LETTERS;
 
+  // Op volgorde van dringend, maar om de beurt uit elk werelddeel: landen van
+  // dezelfde reis zijn even dringend en zouden anders allemaal samen komen.
+  function mengDelen(landen) {
+    const dringend = new Map(landen.map((l) => [l.code, Opslag.dringend(l.code)]));
+    const stapels = new Map();
+    for (const l of schud(landen).sort((a, b) => dringend.get(b.code) - dringend.get(a.code))) {
+      if (!stapels.has(l.deel)) stapels.set(l.deel, []);
+      stapels.get(l.deel).push(l);
+    }
+    const uit = [];
+    while (uit.length < landen.length) {
+      const beurt = [...stapels.values()].filter((s) => s.length)
+        .sort((a, b) => dringend.get(b[0].code) - dringend.get(a[0].code));
+      for (const s of beurt) uit.push(s.shift());
+    }
+    return uit;
+  }
+
   // Herhalen wat aan de beurt is, aangevuld met de bekendste nieuwe landen
   function kiesLanden(spelId, deelId, n) {
     const lijst = (deelId === "eigen" ? LANDEN.filter((l) => heeft(l.code))
       : deelId === "lastig" ? LANDEN.filter((l) => Opslag.lastig(l.code))
       : landenVan(deelId)).filter((l) => past(spelId, l));
-    const gehad = schud(lijst.filter((l) => heeft(l.code))).sort((a, b) => Opslag.dringend(b.code) - Opslag.dringend(a.code));
+    const gehad = mengDelen(lijst.filter((l) => heeft(l.code)));
     const nieuw = lijst.filter((l) => !heeft(l.code));
     const herhaal = gehad.slice(0, Math.max(n - Math.min(nieuw.length, 3), 0));
     const gekozen = herhaal.concat(nieuw.slice(0, n - herhaal.length));
