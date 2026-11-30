@@ -145,9 +145,7 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 .spelmenu { grid-template-columns: repeat(6, 1fr); }
 .spelmenu .tegel { grid-column: span 3; }
 .spelmenu .tegel .plaatje { height: 110px; }
-@media (min-width: 900px) { .spelmenu .tegel { grid-column: span 2; } .spelmenu .tegel:nth-child(4) { grid-column: 2 / span 2; } }
-.spelmenu .tegel:last-child:nth-child(odd) { grid-column: 2 / span 4; }
-@media (min-width: 900px) { .spelmenu .tegel:last-child:nth-child(odd) { grid-column: span 2; } }
+@media (min-width: 900px) { .spelmenu .tegel { grid-column: span 2; } }
 
 /* werelddelen */
 .menu.delen { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -369,3 +367,15 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 /* "vanzelf verder": de knop loopt in 1 seconde vol */
 .door.aftellen { background-image: linear-gradient(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.35)); background-repeat: no-repeat; background-size: 0% 100%; animation: aftellen 1s linear forwards; }
 @keyframes aftellen { to { background-size: 100% 100%; } }
+
+/* ---------- typ het land ---------- */
+.typvak { display: flex; gap: 12px; width: min(100%, 640px); }
+.typveld { flex: 1; width: auto; min-width: 0; min-height: 66px; font-family: var(--kop); font-size: 1.7rem; text-align: center; box-shadow: 0 5px 0 rgb(58 45 99 / 0.18); }
+.typveld:disabled { background: #dcf6d6; color: var(--inkt); opacity: 1; -webkit-text-fill-color: var(--inkt); }
+.hulptekst { min-height: 1.5em; font-family: var(--kop); font-size: 1.3rem; color: var(--zacht); }
+.voet.hulpknoppen { margin-top: -8px; }
+.raak .spelling { font-size: 1.1rem; margin: 2px 0 4px; }
+@media (orientation: landscape) and (max-height: 860px) {
+  .soort-typen { gap: 10px; margin-top: 4px; }
+  .soort-typen .lijst { width: min(280px, 27vh); }
+}

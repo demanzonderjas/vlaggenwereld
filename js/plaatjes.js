@@ -88,6 +88,11 @@
       <g transform="rotate(-9 27 66)"><rect x="6" y="45" width="42" height="42" rx="9" fill="#ffc83d"/><text x="27" y="77" fill="${INKT}">A</text></g>
       <g transform="rotate(8 73 68)"><rect x="52" y="47" width="42" height="42" rx="9" fill="#7fd3ff"/><text x="73" y="79" fill="${INKT}">C</text></g>
       <g transform="rotate(4 50 28)"><rect x="29" y="7" width="42" height="42" rx="9" fill="#fff"/><text x="50" y="39" fill="${INKT}">B</text></g></g>`,
+    typen: `<rect x="6" y="34" width="72" height="50" rx="9" fill="#fff"/>
+      <text x="38" y="68" text-anchor="middle" font-family="ui-rounded,system-ui" font-weight="900" font-size="22" fill="${INKT}">Abc</text>
+      <path d="M62 48v24" stroke="#ff6b5e" stroke-width="4" stroke-linecap="round"/>
+      <g transform="rotate(38 76 40)"><rect x="68" y="4" width="16" height="54" rx="3" fill="#ffc83d"/><rect x="68" y="4" width="16" height="10" rx="3" fill="#ff8fa3"/>
+      <path d="M68 58h16l-8 16z" fill="#f6d5a8"/><path d="M73 68h6l-3 6z" fill="${INKT}"/></g>`,
     memory: `<g transform="rotate(-11 34 52)"><rect x="10" y="22" width="44" height="62" rx="9" fill="#fff"/><circle cx="32" cy="53" r="13" fill="#2f9bff"/><path d="M25 47c8-3 12 3 8 7s1 8-4 9-9-10-4-16z" fill="#4fd08a"/></g>
       <g transform="rotate(10 66 50)"><rect x="46" y="18" width="44" height="62" rx="9" fill="#ffc83d"/><path d="M68 34l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff"/></g>`
   };

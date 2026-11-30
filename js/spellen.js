@@ -9,6 +9,7 @@
     { id: "naam", naam: "Welk land?", uitleg: "Van wie is deze vlag?", kleur: "#8b5cf6" },
     { id: "kaart", naam: "Waar ligt het?", uitleg: "Tik de goede plek op de kaart", kleur: "#21a8d8" },
     { id: "letters", naam: "Letterpuzzel", uitleg: "Spel de naam van het land", kleur: "#2fae68" },
+    { id: "typen", naam: "Typ het land", uitleg: "Ken je deze vlag? Schrijf het op!", kleur: "#e64980" },
     { id: "memory", naam: "Memory", uitleg: "Zoek vlag en naam bij elkaar", kleur: "#f08c1a" }
   ];
   const JUICH = ["Goed zo!", "Super!", "Knap hoor!", "Wauw!", "Helemaal goed!", "Toppie!"];
@@ -69,7 +70,7 @@
         onder.innerHTML = bericht ? `<p class="mis">${bericht}</p>` : "";
       };
 
-      const raak = () => {
+      const raak = (uitleg = "") => {
         af = true;
         if (fouten === 0) {
           Opslag.antwoord(land.code, true);
@@ -85,6 +86,7 @@
           <div class="raak">
             ${pip("juich")}
             <div class="tekst"><strong>${kies(JUICH)} Dit is ${land.naam}.</strong>
+              ${uitleg ? `<p class="spelling">${uitleg}</p>` : ""}
               <p>${dier ? land.dierWeetje : land.etenWeetje}</p></div>
             ${dier ? Teken.dier(land.dier) : Teken.eten(land.eten)}
             <button class="knop groen door ${Opslag.instellingen().vanzelfVerder ? "aftellen" : ""}">Verder ${ico.verder}</button>
@@ -103,6 +105,7 @@
 
       if (vraag.soort === "vlag" || vraag.soort === "naam") keuze(vak, land, vraag.soort, () => af, raak, mis);
       else if (vraag.soort === "kaart") opDeKaart(vak, onder, land, () => af, raak, mis);
+      else if (vraag.soort === "typen") typen(vak, land, () => af, raak, mis);
       else spellen(vak, land, () => af, raak, mis);
     }
     volgende();
@@ -216,6 +219,68 @@
       mis(); // met hulp geen ster
       const blokje = [...vak.querySelectorAll(".blokje")].find((b) => !b.disabled && gelijk(b.textContent, nodig[plek]));
       zet(blokje);
+    }, vak);
+  }
+
+  /* ---------- typ het land: alleen de vlag, zelf de naam bedenken ---------- */
+  function typen(vak, land, isAf, raak, mis) {
+    let hulp = 0;
+    let pogingen = 0;
+    vak.innerHTML = `
+      ${pipVraagt("Welk land is dit?")}
+      <div class="lijst">${vlag(land.code, "reus wapper")}</div>
+      <form class="typvak" autocomplete="off">
+        <input class="typveld" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"
+          enterkeyhint="done" aria-label="Naam van het land" placeholder="Typ hier het land">
+        <button class="knop groen">Klaar ${ico.verder}</button>
+      </form>
+      <p class="hulptekst" aria-live="polite"></p>
+      <div class="voet hulpknoppen">
+        <button type="button" class="pil hint">${ico.hulp} Help mij</button>
+        <button type="button" class="pil weetniet">Ik weet het niet</button>
+      </div>`;
+    const veld = vak.querySelector(".typveld");
+    const hulptekst = vak.querySelector(".hulptekst");
+    const toonHulp = () => {
+      hulp = Math.min(hulp + 1, land.naam.length);
+      hulptekst.textContent = `Het begint met: ${land.naam.slice(0, hulp)}…`;
+    };
+    const stop = () => {
+      veld.disabled = true;
+      veld.blur();
+      vak.querySelector(".hulpknoppen").remove();
+      vak.querySelector(".typvak .knop").remove();
+    };
+    try { veld.focus({ preventScroll: true }); } catch { /* geen toetsenbord, niet erg */ }
+
+    vak.querySelector("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (isAf()) return;
+      const tekst = veld.value.trim();
+      if (!tekst) return veld.focus();
+      const uitkomst = Spelling.vergelijk(tekst, land.code);
+      if (uitkomst.goed) {
+        stop();
+        return raak(uitkomst.precies ? "" : `Zo schrijf je het: <strong>${land.naam}</strong>`);
+      }
+      pogingen++;
+      mis(uitkomst.ander ? `${opCode.get(uitkomst.ander).naam} is een ander land. Probeer nog eens!` : "Nog niet goed. Probeer nog eens!");
+      if (pogingen >= 2 && hulp === 0) toonHulp();
+      veld.select();
+    });
+    op(".hint", () => {
+      if (isAf()) return;
+      mis(); // met hulp geen ster
+      toonHulp();
+      veld.focus();
+    }, vak);
+    op(".weetniet", () => {
+      if (isAf()) return;
+      mis();
+      veld.value = land.naam;
+      hulptekst.textContent = "";
+      stop();
+      raak();
     }, vak);
   }
 

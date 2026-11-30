@@ -2,11 +2,11 @@
 self.window = self;
 importScripts("js/data/countries.js");
 
-const CACHE = "vlaggenwereld-3";
+const CACHE = "vlaggenwereld-4";
 const BESTANDEN = [
   "./", "index.html", "css/stijl.css", "manifest.webmanifest",
   "js/data/countries.js", "js/data/map.js", "js/projectie.js", "js/opslag.js",
-  "js/geluid.js", "js/tekeningen.js", "js/plaatjes.js", "js/kaart.js", "js/app.js", "js/spellen.js",
+  "js/geluid.js", "js/tekeningen.js", "js/plaatjes.js", "js/kaart.js", "js/app.js", "js/spelling.js", "js/spellen.js",
   "iconen/icoon-180.png", "iconen/icoon-192.png", "iconen/icoon-512.png",
   ...self.VLAG_DATA.LANDEN.map((l) => `vlaggen/${l.code}.svg`)
 ];
