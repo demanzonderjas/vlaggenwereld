@@ -353,12 +353,12 @@
     const lastig = LANDEN.filter((l) => Opslag.lastig(l.code) && past(spel.id, l)).length;
     scherm(`${balk(spel.naam)}
       <nav class="menu delen">
+        ${deelTegels()}
         <button class="tegel deel eigen" data-deel="eigen" style="--kleur:#e8590c" ${genoeg ? "" : "disabled"}>
           <div class="vorm">${ico.stempel}</div><span>${T("mijnStempels")}</span><small>${genoeg ? T("landen", eigen.length) : T("eerstStempels")}</small></button>
         ${spel.id === "memory" ? "" : `
         <button class="tegel deel eigen" data-deel="lastig" style="--kleur:#d6336c" ${lastig ? "" : "disabled"}>
           <div class="vorm">${ico.hulp}</div><span>${T("lastig")}</span><small>${lastig ? T("omTeOefenen", lastig) : T("geenLastig")}</small></button>`}
-        ${deelTegels()}
       </nav>`);
     op(".terug", menu);
     op(".deel", (el) => { if (!el.disabled) speel(spel, el.dataset.deel); });
