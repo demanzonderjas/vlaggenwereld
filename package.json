@@ -1,0 +1,22 @@
+{
+  "name": "vlaggenwereld",
+  "private": true,
+  "description": "Vlaggenwereld / Flag World: een vlaggenspel voor kinderen, als website en als app",
+  "scripts": {
+    "www": "node tools/maak-www.js",
+    "app:build": "node tools/maak-www.js && npx cap sync",
+    "app:ios": "npm run app:build && npx cap open ios",
+    "app:android": "npm run app:build && npx cap open android",
+    "app:iconen": "node tools/maak-iconen.js && npx @capacitor/assets generate --ios --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/preferences": "^8.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}

@@ -46,17 +46,18 @@ function kleur(x, y) {
   return [43, 45, 110];
 }
 
-for (const [naam, maat] of [["icoon-180.png", 180], ["icoon-192.png", 192], ["icoon-512.png", 512]]) {
+// Een PNG zonder doorzichtigheid (iOS wil dat zo). verf(x, y) geeft de kleur op plek 0..1
+function schrijf(bestand, maat, verf, stappen = 3) {
   const rauw = Buffer.alloc((maat * 3 + 1) * maat);
   for (let j = 0; j < maat; j++) {
     for (let i = 0; i < maat; i++) {
       const som = [0, 0, 0];
-      for (let a = 0; a < 3; a++)
-        for (let b = 0; b < 3; b++) {
-          const k = kleur((i + (a + 0.5) / 3) / maat, (j + (b + 0.5) / 3) / maat);
+      for (let a = 0; a < stappen; a++)
+        for (let b = 0; b < stappen; b++) {
+          const k = verf((i + (a + 0.5) / stappen) / maat, (j + (b + 0.5) / stappen) / maat);
           for (let c = 0; c < 3; c++) som[c] += k[c];
         }
-      for (let c = 0; c < 3; c++) rauw[j * (maat * 3 + 1) + 1 + i * 3 + c] = Math.round(som[c] / 9);
+      for (let c = 0; c < 3; c++) rauw[j * (maat * 3 + 1) + 1 + i * 3 + c] = Math.round(som[c] / stappen ** 2);
     }
   }
   const kop = Buffer.alloc(13);
@@ -64,15 +65,38 @@ for (const [naam, maat] of [["icoon-180.png", 180], ["icoon-192.png", 192], ["ic
   kop.writeUInt32BE(maat, 4);
   kop[8] = 8;
   kop[9] = 2;
-  fs.mkdirSync(path.join(__dirname, "../iconen"), { recursive: true });
-  fs.writeFileSync(
-    path.join(__dirname, "../iconen", naam),
-    Buffer.concat([
-      Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-      blok("IHDR", kop),
-      blok("IDAT", zlib.deflateSync(rauw)),
-      blok("IEND", Buffer.alloc(0))
-    ])
-  );
+  fs.mkdirSync(path.dirname(bestand), { recursive: true });
+  fs.writeFileSync(bestand, Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    blok("IHDR", kop),
+    blok("IDAT", zlib.deflateSync(rauw)),
+    blok("IEND", Buffer.alloc(0))
+  ]));
 }
+
+for (const [naam, maat] of [["icoon-180.png", 180], ["icoon-192.png", 192], ["icoon-512.png", 512]]) {
+  schrijf(path.join(__dirname, "../iconen", naam), maat, kleur);
+}
+
+// Voor de apps (npx @capacitor/assets generate leest de map assets/)
+const assets = path.join(__dirname, "../assets");
+schrijf(path.join(assets, "icon-only.png"), 1024, kleur);
+// Android snijdt de rand van de voorgrond af: het icoon kleiner in het midden
+const midden = (x, y, deel = 0.62) => {
+  const u = (x - (1 - deel) / 2) / deel, v = (y - (1 - deel) / 2) / deel;
+  return u < 0 || u > 1 || v < 0 || v > 1 ? [43, 45, 110] : kleur(u, v);
+};
+schrijf(path.join(assets, "icon-foreground.png"), 1024, midden);
+schrijf(path.join(assets, "icon-background.png"), 1024, () => [43, 45, 110]);
+// Opstartscherm: hemelsblauw met het icoon in het midden, met ronde hoeken
+const LUCHT = [159, 220, 255];
+const opstart = (x, y) => {
+  const r = 0.11, h = 0.12; // halve breedte van het icoon, straal van de hoeken (als deel van het icoon)
+  const u = (x - 0.5 + r) / (2 * r), v = (y - 0.5 + r) / (2 * r);
+  if (u < 0 || u > 1 || v < 0 || v > 1) return LUCHT;
+  const dx = Math.max(h - u, 0, u - (1 - h)), dy = Math.max(h - v, 0, v - (1 - h));
+  return dx * dx + dy * dy > h * h ? LUCHT : kleur(u, v);
+};
+schrijf(path.join(assets, "splash.png"), 2732, opstart, 1);
+schrijf(path.join(assets, "splash-dark.png"), 2732, opstart, 1);
 console.log("iconen klaar");

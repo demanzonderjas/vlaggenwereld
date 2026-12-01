@@ -5,14 +5,15 @@
   const { pip, ico } = window.Plaatjes;
 
   const SPELLEN = [
-    { id: "vlag", naam: "Zoek de vlag", uitleg: "Welke vlag hoort bij het land?", kleur: "#ff6b5e" },
-    { id: "naam", naam: "Welk land?", uitleg: "Van wie is deze vlag?", kleur: "#8b5cf6" },
-    { id: "kaart", naam: "Waar ligt het?", uitleg: "Tik de goede plek op de kaart", kleur: "#21a8d8" },
-    { id: "letters", naam: "Letterpuzzel", uitleg: "Spel de naam van het land", kleur: "#2fae68" },
-    { id: "typen", naam: "Typ het land", uitleg: "Ken je deze vlag? Schrijf het op!", kleur: "#e64980" },
-    { id: "memory", naam: "Memory", uitleg: "Zoek vlag en naam bij elkaar", kleur: "#f08c1a" }
-  ];
-  const JUICH = ["Goed zo!", "Super!", "Knap hoor!", "Wauw!", "Helemaal goed!", "Toppie!"];
+    { id: "vlag", kleur: "#ff6b5e" },
+    { id: "naam", kleur: "#8b5cf6" },
+    { id: "kaart", kleur: "#21a8d8" },
+    { id: "letters", kleur: "#2fae68" },
+    { id: "typen", kleur: "#e64980" },
+    { id: "memory", kleur: "#f08c1a" }
+  ].map((s) => ({ ...s, naam: T("spellen")[s.id][0], uitleg: T("spellen")[s.id][1] }));
+  const JUICH = T("juich");
+  const HOOFD = T.taal === "nl" ? "nl" : "en";
   const MAX_LETTERS = 12;
 
   const letters = (naam) => [...naam].filter((c) => /\p{L}/u.test(c));
@@ -80,16 +81,17 @@
           Opslag.stempel(land.code);
         }
         Geluid.goed();
+        onder.classList.add("klaar");
         app.querySelector(".pil.sterren").innerHTML = `${ico.ster} ${uitslag.sterren}`;
         const dier = Math.random() < 0.5;
         onder.innerHTML = `
           <div class="raak">
             ${pip("juich")}
-            <div class="tekst"><strong>${kies(JUICH)} Dit is ${land.naam}.</strong>
+            <div class="tekst"><strong>${kies(JUICH)} ${T("ditIs", land.naam)}</strong>
               ${uitleg ? `<p class="spelling">${uitleg}</p>` : ""}
               <p>${dier ? land.dierWeetje : land.etenWeetje}</p></div>
             ${dier ? Teken.dier(land.dier) : Teken.eten(land.eten)}
-            <button class="knop groen door ${Opslag.instellingen().vanzelfVerder ? "aftellen" : ""}">Verder ${ico.verder}</button>
+            <button class="knop groen door ${Opslag.instellingen().vanzelfVerder ? "aftellen" : ""}">${T("verder")} ${ico.verder}</button>
           </div>`;
         let verder = false;
         const door = () => {
@@ -114,9 +116,9 @@
   function keuze(vak, land, soort, isAf, raak, mis) {
     const opties = schud([land, ...afleiders(land.code, 3)]);
     vak.innerHTML = soort === "vlag"
-      ? `${pipVraagt(`Welke vlag is van <em>${land.naam}</em>?`)}
-         <div class="keuzes vlaggen">${opties.map((o) => `<button class="optie" data-code="${o.code}" aria-label="Vlag">${vlag(o.code)}</button>`).join("")}</div>`
-      : `${pipVraagt("Van welk land is deze vlag?")}
+      ? `${pipVraagt(T("welkeVlag", land.naam))}
+         <div class="keuzes vlaggen">${opties.map((o) => `<button class="optie" data-code="${o.code}" aria-label="${T("vlag")}">${vlag(o.code)}</button>`).join("")}</div>`
+      : `${pipVraagt(T("vanWelkLand"))}
          <div class="lijst">${vlag(land.code, "reus wapper")}</div>
          <div class="keuzes namen">${opties.map((o) => `<button class="optie" data-code="${o.code}">${o.naam}</button>`).join("")}</div>`;
     op(".optie", (el) => {
@@ -127,7 +129,7 @@
       } else {
         el.disabled = true;
         el.classList.add("onjuist");
-        mis(soort === "vlag" ? `Dat is de vlag van ${opCode.get(el.dataset.code).naam}. Probeer nog eens!` : "Bijna! Probeer nog eens.");
+        mis(soort === "vlag" ? T("vlagVan", opCode.get(el.dataset.code).naam) : T("bijna"));
       }
     }, vak);
   }
@@ -148,7 +150,7 @@
       if (plekken.every((p) => afstand(p, l) > breed * 0.16)) plekken.push(l);
     }
     vak.innerHTML = `
-      ${pipVraagt(`Waar ligt <em>${land.naam}</em>? ${vlag(land.code, "mini")}`)}
+      ${pipVraagt(`${T("waarLigt", land.naam)} ${vlag(land.code, "mini")}`)}
       <div class="kaartvlak"></div>`;
     const vlak = vak.querySelector(".kaartvlak");
     // Hoe ver staat een plek van boven, als deel van de kaarthoogte (0 tot 1)
@@ -174,7 +176,7 @@
           // Aan de rand waar de plekken het verst vandaan liggen
           const alle = lijst.map((p) => hoogte(p.code));
           onder.classList.toggle("boven", Math.min(...alle) > 1 - Math.max(...alle));
-          mis(`Daar ligt ${opCode.get(code).naam}. Probeer nog eens!`);
+          mis(T("daarLigt", opCode.get(code).naam));
         }
       }
     });
@@ -185,19 +187,19 @@
 
   function spellen(vak, land, isAf, raak, mis) {
     const nodig = letters(land.naam);
-    const gelijk = (a, b) => a.toLocaleUpperCase("nl") === b.toLocaleUpperCase("nl");
+    const gelijk = (a, b) => a.toLocaleUpperCase(HOOFD) === b.toLocaleUpperCase(HOOFD);
     let plek = 0;
     vak.innerHTML = `
-      ${pipVraagt("Hoe heet dit land?")}
+      ${pipVraagt(T("hoeHeet"))}
       <div class="lijst">${vlag(land.code, "reus wapper")}</div>
       <div class="woord">${land.naam.split(" ").map((woord) => `<span class="stukje">${[...woord]
         .map((c) => (/\p{L}/u.test(c) ? `<span class="vakje"></span>` : `<span class="teken-los">${c}</span>`)).join("")}</span>`).join("")}</div>
-      <div class="blokken">${schud(nodig).map((c) => `<button class="blokje">${c.toLocaleUpperCase("nl")}</button>`).join("")}</div>
-      <button class="pil hint">${ico.hulp} Help mij</button>`;
+      <div class="blokken">${schud(nodig).map((c) => `<button class="blokje">${c.toLocaleUpperCase(HOOFD)}</button>`).join("")}</div>
+      <button class="pil hint">${ico.hulp} ${T("helpMij")}</button>`;
     const vakjes = vak.querySelectorAll(".vakje");
 
     function zet(blokje) {
-      vakjes[plek].textContent = nodig[plek].toLocaleUpperCase("nl");
+      vakjes[plek].textContent = nodig[plek].toLocaleUpperCase(HOOFD);
       vakjes[plek].classList.add("vol-letter");
       blokje.disabled = true;
       plek++;
@@ -227,23 +229,23 @@
     let hulp = 0;
     let pogingen = 0;
     vak.innerHTML = `
-      ${pipVraagt("Welk land is dit?")}
+      ${pipVraagt(T("welkLand"))}
       <div class="lijst">${vlag(land.code, "reus wapper")}</div>
       <form class="typvak" autocomplete="off">
         <input class="typveld" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"
-          enterkeyhint="done" aria-label="Naam van het land" placeholder="Typ hier het land">
-        <button class="knop groen">Klaar ${ico.verder}</button>
+          enterkeyhint="done" aria-label="${T("naamLand")}" placeholder="${T("typLand")}">
+        <button class="knop groen">${T("klaarKnop")} ${ico.verder}</button>
       </form>
       <p class="hulptekst" aria-live="polite"></p>
       <div class="voet hulpknoppen">
-        <button type="button" class="pil hint">${ico.hulp} Help mij</button>
-        <button type="button" class="pil weetniet">Ik weet het niet</button>
+        <button type="button" class="pil hint">${ico.hulp} ${T("helpMij")}</button>
+        <button type="button" class="pil weetniet">${T("weetNiet")}</button>
       </div>`;
     const veld = vak.querySelector(".typveld");
     const hulptekst = vak.querySelector(".hulptekst");
     const toonHulp = () => {
       hulp = Math.min(hulp + 1, land.naam.length);
-      hulptekst.textContent = `Het begint met: ${land.naam.slice(0, hulp)}…`;
+      hulptekst.textContent = T("beginMet", land.naam.slice(0, hulp));
     };
     const stop = () => {
       veld.disabled = true;
@@ -261,16 +263,16 @@
       const uitkomst = Spelling.vergelijk(tekst, land.code);
       if (uitkomst.goed) {
         stop();
-        return raak(uitkomst.precies ? "" : `Zo schrijf je het: <strong>${land.naam}</strong>`);
+        return raak(uitkomst.precies ? "" : T("zoSchrijf", land.naam));
       }
       // Vlaggen die bijna gelijk zijn (Monaco en Indonesië): de naam van de tweeling telt ook
       const tweeling = LANDEN.find((l) => l.code !== land.code && isTweeling(l.code, land.code) && Spelling.vergelijk(tekst, l.code).goed);
       if (tweeling) {
         stop();
-        return raak(`Ook goed! ${tweeling.naam} heeft bijna dezelfde vlag. Deze is van <strong>${land.naam}</strong>.`);
+        return raak(T("ookGoed", tweeling.naam, land.naam));
       }
       pogingen++;
-      mis(uitkomst.ander ? `${opCode.get(uitkomst.ander).naam} is een ander land. Probeer nog eens!` : "Nog niet goed. Probeer nog eens!");
+      mis(uitkomst.ander ? T("anderLand", opCode.get(uitkomst.ander).naam) : T("nietGoed"));
       if (pogingen >= 2 && hulp === 0) toonHulp();
       veld.select();
     });
@@ -297,13 +299,13 @@
     let gevonden = 0;
     let beurten = 0;
     const achterkant = pip("blij");
-    scherm(`${balk("Memory", `<span class="pil beurten">0 beurten</span>`)}
+    scherm(`${balk(T("spellen").memory[0], `<span class="pil beurten">${T("beurten", 0)}</span>`)}
       <div class="memory">${kaarten.map((k, i) => `
-        <button class="mkaart" data-i="${i}" aria-label="Dichte kaart">
+        <button class="mkaart" data-i="${i}" aria-label="${T("dichteKaart")}">
           <span class="achter">${achterkant}</span>
           <span class="voor">${k.soort === "vlag" ? vlag(k.code) : `<b>${opCode.get(k.code).naam}</b>`}</span>
         </button>`).join("")}</div>
-      <p class="zacht midden">Zoek steeds de vlag en de naam die bij elkaar horen.</p>`);
+      <p class="zacht midden">${T("memoryUitleg")}</p>`);
     op(".terug", menu);
     op(".mkaart", (el) => {
       if (open.length === 2 || el.classList.contains("om")) return;
@@ -313,7 +315,7 @@
       open.push(el);
       if (open.length < 2) return;
       beurten++;
-      app.querySelector(".beurten").textContent = `${beurten} ${beurten === 1 ? "beurt" : "beurten"}`;
+      app.querySelector(".beurten").textContent = T("beurten", beurten);
       const [a, b] = open.map((e) => kaarten[e.dataset.i]);
       if (a.code === b.code && a.soort !== b.soort) {
         straks(() => {
@@ -322,14 +324,14 @@
           Geluid.goed();
           Opslag.stempel(a.code);
           if (++gevonden === codes.length) {
-            straks(() => klaarScherm(`Alle paren gevonden in ${beurten} beurten!`, opnieuw), 700);
+            straks(() => klaarScherm(T("alleParen", beurten), opnieuw), 700);
           }
         }, 450);
       } else {
         straks(() => {
           open.forEach((e) => {
             e.classList.remove("om");
-            e.setAttribute("aria-label", "Dichte kaart");
+            e.setAttribute("aria-label", T("dichteKaart"));
           });
           open = [];
         }, 1300);
@@ -339,7 +341,7 @@
 
   /* ---------- menu's ---------- */
   function menu() {
-    scherm(`${balk("Spelletjes")}<nav class="menu spelmenu">${SPELLEN.map((s) => `
+    scherm(`${balk(T("spelletjes"))}<nav class="menu spelmenu">${SPELLEN.map((s) => `
       <button class="tegel kleur spel" data-id="${s.id}" style="--kleur:${s.kleur}">${Plaatjes.spel(s.id)}<span>${s.naam}</span><small>${s.uitleg}</small></button>`).join("")}</nav>`);
     op(".terug", window.App.thuis);
     op(".spel", (el) => stofKiezen(SPELLEN.find((s) => s.id === el.dataset.id)));
@@ -352,10 +354,10 @@
     scherm(`${balk(spel.naam)}
       <nav class="menu delen">
         <button class="tegel deel eigen" data-deel="eigen" style="--kleur:#e8590c" ${genoeg ? "" : "disabled"}>
-          <div class="vorm">${ico.stempel}</div><span>Mijn stempels</span><small>${genoeg ? `${eigen.length} landen` : "Verdien eerst een paar stempels"}</small></button>
+          <div class="vorm">${ico.stempel}</div><span>${T("mijnStempels")}</span><small>${genoeg ? T("landen", eigen.length) : T("eerstStempels")}</small></button>
         ${spel.id === "memory" ? "" : `
         <button class="tegel deel eigen" data-deel="lastig" style="--kleur:#d6336c" ${lastig ? "" : "disabled"}>
-          <div class="vorm">${ico.hulp}</div><span>Lastige vlaggen</span><small>${lastig ? `${lastig} om te oefenen` : "Nog geen lastige vlaggen"}</small></button>`}
+          <div class="vorm">${ico.hulp}</div><span>${T("lastig")}</span><small>${lastig ? T("omTeOefenen", lastig) : T("geenLastig")}</small></button>`}
         ${deelTegels()}
       </nav>`);
     op(".terug", menu);
@@ -410,7 +412,7 @@
       vragen: kiesLanden(spel.id, deelId, n).map((l) => ({ code: l.code, soort: spel.id })),
       terug: menu,
       herhaalFouten: true,
-      klaar: (u) => klaarScherm(`${u.goed} van de ${u.van} in één keer goed. ${u.sterren} ${u.sterren === 1 ? "ster" : "sterren"} erbij!`, opnieuw)
+      klaar: (u) => klaarScherm(T("rondeUitslag", u.goed, u.van, u.sterren), opnieuw)
     });
   }
 
@@ -418,12 +420,13 @@
     scherm(`
       <div class="welkom">
         <div class="pipvak groot">${pip("juich")}</div>
-        <h1 class="titel">Klaar!</h1>
+        <h1 class="titel">${T("klaar")}</h1>
         <p class="ballon boven">${tekst}</p>
         <div class="voet">
-          <button class="knop groen nog">${ico.opnieuw} Nog een keer</button>
-          <button class="knop ander">Ander spel</button>
-          <button class="knop huis">${ico.huis} Naar huis</button>
+          <button class="knop groen nog">${ico.opnieuw} ${T("nogKeer")}</button>
+          <button class="knop ander">${T("anderSpel")}</button>
+          <button class="knop huis">${ico.huis} ${T("naarHuis")}</button>
+
         </div>
       </div>`);
     feest();

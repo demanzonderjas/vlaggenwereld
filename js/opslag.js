@@ -41,7 +41,9 @@
 
   function bewaar() {
     try {
-      localStorage.setItem(SLEUTEL, JSON.stringify(data));
+      const tekst = JSON.stringify(data);
+      localStorage.setItem(SLEUTEL, tekst);
+      window.Bewaar?.schrijf(SLEUTEL, tekst); // in de app ook in de eigen opslag
       lukt = true;
     } catch {
       lukt = false;

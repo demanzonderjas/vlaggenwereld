@@ -1,0 +1,13 @@
+{
+  "appId": "org.puzzel.vlaggenwereld",
+  "appName": "Vlaggenwereld",
+  "webDir": "www",
+  "backgroundColor": "#9fdcff",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#9fdcff"
+  },
+  "android": {
+    "backgroundColor": "#9fdcff"
+  }
+}

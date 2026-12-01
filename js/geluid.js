@@ -1,12 +1,20 @@
 /* Piepjes met WebAudio. */
 (function () {
   let ctx = null;
+  let weggeweest = false;
 
   function wek() {
     const Audio = window.AudioContext || window.webkitAudioContext;
+    // Na de achtergrond zegt iOS soms "running" maar blijft het stil: dan een nieuwe beginnen
+    if (ctx && weggeweest) {
+      ctx.close().catch(() => {});
+      ctx = null;
+    }
+    weggeweest = false;
     if (!ctx && Audio) ctx = new Audio();
     if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
   }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) weggeweest = true; });
   // iOS staat geluid pas toe na een aanraking
   document.addEventListener("pointerdown", wek, { passive: true });
 

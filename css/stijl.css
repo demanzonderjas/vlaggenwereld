@@ -379,3 +379,76 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
   .soort-typen { gap: 10px; margin-top: 4px; }
   .soort-typen .lijst { width: min(280px, 27vh); }
 }
+
+/* Taalknoppen en wie het spel maakte */
+.voet.links { justify-content: flex-start; margin-top: 0; }
+.maker { margin-top: 18px; text-align: center; font-size: 0.85rem; color: var(--inkt); opacity: 0.75; }
+.paneel a { color: var(--inkt); font-weight: 700; }
+
+/* ---------- telefoons rechtop: alles van een vraag past op één scherm ---------- */
+@media (max-width: 560px) {
+  #app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
+  .rond { width: 48px; height: 48px; }
+  .pil { min-height: 42px; padding: 2px 12px; }
+  .balk { margin-bottom: 8px; gap: 8px; }
+  .balk h1 { font-size: 1.3rem; }
+  .ballon { font-size: 1.08rem; padding: 10px 14px; }
+  .pipvak.groot { width: 130px; }
+  .welkom { gap: 12px; }
+  .avatar { width: 70px; height: 70px; }
+  .avatar .teken { width: 52px; height: 52px; }
+  .knop { min-height: 56px; padding: 8px 20px; font-size: 1.12rem; }
+
+  .route { height: 26px; margin: 0 14px; }
+  .route i, .route .ico { width: 36px; height: 30px; }
+  .vraag { gap: 12px; margin-top: 4px; }
+  .pipvraagt { gap: 12px; }
+  .pipvraagt .pip { width: 60px; }
+  .lijst { width: min(64%, 31vh); }
+  .keuzes { gap: 12px; }
+  .optie { min-height: 64px; padding: 8px; font-size: 1.15rem; }
+  .woord { padding: 4px 12px 10px; gap: 8px 16px; }
+  .vakje, .teken-los { height: 44px; font-size: 1.45rem; width: clamp(20px, 7vw, 34px); }
+  .blokken { gap: 8px; }
+  .blokje { width: 52px; height: 52px; font-size: 1.5rem; }
+  .typveld { min-height: 56px; font-size: 1.35rem; }
+  .typvak .knop { padding: 8px 14px; }
+  .hulptekst { font-size: 1.1rem; }
+  .memory { gap: 10px; }
+
+  /* het goede antwoord: een kaartje dat onderaan over het scherm schuift, zodat niets verspringt */
+  .uitslag.klaar { position: fixed; left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right));
+    bottom: calc(8px + env(safe-area-inset-bottom)); margin: 0; z-index: 5; }
+  .raak { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; padding: 10px 12px; }
+  .raak .pip { width: 50px; }
+  .raak .tekst { min-width: 0; font-size: 0.98rem; }
+  .raak .tekst strong { font-size: 1.08rem; }
+  .raak .spelling { font-size: 0.98rem; }
+  .raak .teken { width: 58px; height: 58px; }
+  .raak .door { grid-column: 1 / -1; min-height: 52px; }
+
+  .kaartje { padding: 0 12px 12px; gap: 12px; }
+  .kop { gap: 14px; padding: 16px 12px 22px; margin: 0 -12px; }
+  .mast { width: min(78%, 260px); }
+  .info { min-width: 0; width: 100%; padding: 8px 14px; }
+  .plek { height: 200px; }
+  .weetjes { grid-template-columns: 1fr; }
+  .weetje { font-size: 1.02rem; padding: 10px; }
+  .weetje .teken { width: 76px; height: 76px; }
+  .boekje { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; }
+  .bladzijde { padding: 6px 10px 16px; }
+  .tab { min-height: 40px; padding: 2px 10px; font-size: 0.95rem; }
+  .paneel { padding: 16px; }
+}
+
+/* telefoon op zijn kant: vraag om hem rechtop te draaien (de apps staan op telefoons altijd rechtop) */
+.draai { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .draai { display: flex; position: fixed; inset: 0; z-index: 30; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: radial-gradient(rgb(255 255 255 / 0.4) 3px, transparent 4px) 0 0 / 30px 30px, #9fdcff; padding: 20px; text-align: center; }
+  .draai .pipvak { width: 120px; }
+  .draai .ballon { max-width: 420px; }
+}
+
+/* In de app: een vaste strook achter de klok, zodat er niets onder doorschuift (op de website is die 0 hoog) */
+body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #9fdcff; z-index: 25; pointer-events: none; }

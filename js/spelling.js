@@ -6,8 +6,8 @@
 (function () {
   const { LANDEN } = window.VLAG_DATA;
 
-  // Andere namen die een kind ook mag gebruiken
-  const OOK = {
+  // Andere namen die een kind ook mag gebruiken (in het Engels: die uit countries-en.js)
+  const OOK_NL = {
     nl: ["Holland"],
     gb: ["Engeland", "Groot-Brittannië", "Brittannië", "UK"],
     us: ["Amerika", "VS", "USA", "Verenigde Staten van Amerika"],
@@ -35,6 +35,7 @@
     cf: ["Centraal-Afrika"],
     nr: ["Nauru"]
   };
+  const OOK = window.T?.ook || OOK_NL;
 
   // Maakt van een naam een "klankvorm"
   function klank(tekst) {

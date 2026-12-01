@@ -5,3 +5,12 @@ README.md
 .env*
 .vercel
 .gitignore
+ios
+android
+assets
+node_modules
+www
+package.json
+package-lock.json
+capacitor.config.json
+js/app-native.js

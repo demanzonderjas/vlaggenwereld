@@ -6,10 +6,9 @@
   const deelVan = new Map(WERELDDELEN.map((d) => [d.id, d]));
   const app = document.getElementById("app");
 
-  const RANGEN = [
-    [0, "Beginnende ontdekker"], [10, "Speurneus"], [25, "Reiziger"],
-    [50, "Avonturier"], [100, "Wereldreiziger"], [150, "Kapitein"], [195, "Vlaggenmeester"]
-  ];
+  const RANGEN = [0, 10, 25, 50, 100, 150, 195].map((n, i) => [n, T("rangen")[i]]);
+  // In de app (Capacitor) en niet in de browser
+  const IN_APP = !!window.Capacitor?.isNativePlatform?.();
   const AVATARS = ["vos", "panda", "eenhoorn", "tijger", "kikker", "octopus", "uil", "dolfijn", "vlinder", "koala", "leeuw", "pinguin"];
 
   /* ---------- hulpjes ---------- */
@@ -50,7 +49,7 @@
 
   const balk = (titel, rechts = "") => `
     <header class="balk">
-      <button class="rond terug" aria-label="Terug">${ico.terug}</button>
+      <button class="rond terug" aria-label="${T("terug")}">${ico.terug}</button>
       <h1>${titel}</h1>
       <div class="rechts">${rechts}</div>
     </header>`;
@@ -78,17 +77,18 @@
     scherm(`
       <div class="welkom">
         <div class="pipvak groot">${pip("blij")}</div>
-        <h1 class="titel">Vlaggenwereld</h1>
-        <p class="ballon boven">Hoi! Ik ben Pip. Wie gaat er met mij op reis?</p>
+        <h1 class="titel">${T("titel")}</h1>
+        <p class="ballon boven">${T("welkom")}</p>
         ${spelers.length ? `<div class="spelers">${spelers.map((s) => `
           <button class="tegel speler" data-id="${s.id}">${Teken.dier(s.dier)}<span>${veilig(s.naam)}</span></button>`).join("")}</div>
-          <h2>Of een nieuwe reiziger:</h2>` : ""}
+          <h2>${T("nieuweReiziger")}</h2>` : ""}
         <form class="nieuw">
-          <input id="naam" maxlength="20" placeholder="Typ hier je naam" autocomplete="off" autocorrect="off" aria-label="Je naam">
-          <p>Kies jouw reismaatje:</p>
+          <input id="naam" maxlength="20" placeholder="${T("typNaam")}" autocomplete="off" autocorrect="off" aria-label="${T("jeNaam")}">
+          <p>${T("kiesMaatje")}</p>
           <div class="dieren">${AVATARS.map((d, i) => `<button type="button" class="avatar ${i ? "" : "gekozen"}" data-dier="${d}" aria-label="${d}">${Teken.dier(d)}</button>`).join("")}</div>
-          <button class="knop groen">Op reis! ${ico.verder}</button>
+          <button class="knop groen">${T("opReisKnop")} ${ico.verder}</button>
         </form>
+        <p class="maker">${T("door")}</p>
       </div>`);
     op(".speler", (el) => { Opslag.kiesSpeler(el.dataset.id); thuis(); });
     op(".avatar", (el) => {
@@ -121,29 +121,29 @@
     scherm(`
       <header class="balk">
         <button class="pil wissel">${Teken.dier(s.dier)} ${veilig(s.naam)}</button>
-        <h1 class="titel">Vlaggenwereld</h1>
+        <h1 class="titel">${T("titel")}</h1>
         <div class="rechts"><span class="pil">${ico.ster} ${s.sterren}</span></div>
       </header>
       <section class="held">
         <div class="pipvak">${pip("blij")}</div>
-        <p class="ballon">Hoi <strong>${veilig(s.naam)}</strong>! Waar vliegen we vandaag naartoe?</p>
+        <p class="ballon">${T("hoi", veilig(s.naam))}</p>
       </section>
       <section class="voortgang paneel-licht">
         ${Plaatjes.medaille(trap)}
         <div>
-          <p><strong>${nu[1]}</strong> · <strong>${n}</strong> van de ${LANDEN.length} stempels</p>
+          <p>${T("stempelsTeller", nu[1], n, LANDEN.length)}</p>
           ${meter(n, LANDEN.length)}
-          <p class="zacht">${volgende ? `Nog ${volgende[0] - n} tot ${volgende[1]}!` : "Je kent de hele wereld!"}</p>
+          <p class="zacht">${volgende ? T("nogTot", volgende[0] - n, volgende[1]) : T("helewereld")}</p>
         </div>
       </section>
       <nav class="menu thuis">
-        <button class="tegel kleur blauw reis">${Plaatjes.reis()}<span>Op reis</span><small>Ontdek nieuwe landen</small></button>
-        <button class="tegel kleur paars spellen">${Plaatjes.spellen()}<span>Spelletjes</span><small>Oefen je vlaggen</small></button>
-        <button class="tegel kleur groen kaartknop">${Plaatjes.kaart()}<span>Wereldkaart</span><small>Waar ben je geweest?</small></button>
-        <button class="tegel kleur rood boek">${Plaatjes.paspoort()}<span>Mijn paspoort</span><small>Al je stempels</small></button>
+        <button class="tegel kleur blauw reis">${Plaatjes.reis()}<span>${T("opReis")}</span><small>${T("opReisUitleg")}</small></button>
+        <button class="tegel kleur paars spellen">${Plaatjes.spellen()}<span>${T("spelletjes")}</span><small>${T("spelletjesUitleg")}</small></button>
+        <button class="tegel kleur groen kaartknop">${Plaatjes.kaart()}<span>${T("wereldkaart")}</span><small>${T("wereldkaartUitleg")}</small></button>
+        <button class="tegel kleur rood boek">${Plaatjes.paspoort()}<span>${T("paspoort")}</span><small>${T("paspoortUitleg")}</small></button>
       </nav>
-      ${Opslag.werktOpslaan() ? "" : `<p class="waarschuwing">Let op: op dit apparaat kan het spel nu niets bewaren.</p>`}
-      <button class="ouders-knop">Voor ouders</button>`);
+      ${Opslag.werktOpslaan() ? "" : `<p class="waarschuwing">${T("geenOpslag")}</p>`}
+      <button class="ouders-knop">${T("voorOuders")}</button>`);
     op(".wissel", spelerKiezen);
     op(".reis", reisKiezen);
     op(".spellen", () => Spellen.menu());
@@ -159,12 +159,12 @@
       const n = aantal(lijst);
       return `<button class="tegel deel" data-deel="${d.id}" style="--kleur:${d.kleur}">
         ${Plaatjes.deel(d)}${Teken.dier(d.dier)}<span>${d.naam}</span>
-        <small>${n} van ${lijst.length}${n === lijst.length ? " · helemaal klaar!" : ""}</small>${meter(n, lijst.length)}</button>`;
+        <small>${T("van", n, lijst.length)}${n === lijst.length ? T("klaarDeel") : ""}</small>${meter(n, lijst.length)}</button>`;
     }).join("");
   }
 
   function reisKiezen() {
-    scherm(`${balk("Waar vliegen we heen?")}<nav class="menu delen">${deelTegels()}</nav>`);
+    scherm(`${balk(T("waarHeen"))}<nav class="menu delen">${deelTegels()}</nav>`);
     op(".terug", thuis);
     op(".deel", (el) => reis(el.dataset.deel));
   }
@@ -183,11 +183,11 @@
   function ontdek(deelId, groep, oud, i) {
     const land = groep[i];
     const deel = deelVan.get(deelId);
-    scherm(`${balk(`Op reis in ${deel.naam}`, `<span class="pil">${i + 1} van ${groep.length}</span>`)}
+    scherm(`${balk(T("opReisIn", deel.naam), `<span class="pil">${T("van", i + 1, groep.length)}</span>`)}
       <div class="kaartje-vak"></div>
       <div class="voet plakt">
-        ${i ? `<button class="knop vorige">${ico.terug} Vorige</button>` : ""}
-        <button class="knop groen verder">${i + 1 < groep.length ? "Volgend land" : "Nu de quiz!"} ${ico.verder}</button>
+        ${i ? `<button class="knop vorige">${ico.terug} ${T("vorige")}</button>` : ""}
+        <button class="knop groen verder">${i + 1 < groep.length ? T("volgendLand") : T("nuQuiz")} ${ico.verder}</button>
       </div>`);
     vulKaartje(app.querySelector(".kaartje-vak"), land);
     op(".terug", reisKiezen);
@@ -198,7 +198,7 @@
       const vragen = schud(groep.concat(oud)).map((l, k) => ({ code: l.code, soort: k % 2 ? "naam" : "vlag" }));
       const nieuweStempels = groep.filter((l) => !heeft(l.code)).map((l) => l.code);
       Spellen.ronde({
-        titel: "Reisquiz",
+        titel: T("reisquiz"),
         vragen,
         herhaalFouten: true,
         terug: reisKiezen,
@@ -218,13 +218,13 @@
     scherm(`
       <div class="welkom">
         <div class="pipvak groot">${pip("juich")}</div>
-        <h1 class="titel">${af ? `Je hebt heel ${deel.naam} bezocht!` : "Wat een mooie reis!"}</h1>
-        <p class="ballon boven">${uitslag.goed} van de ${uitslag.van} vragen in één keer goed. Je kreeg ${uitslag.sterren} ${uitslag.sterren === 1 ? "ster" : "sterren"}.</p>
-        ${nieuweStempels.length ? `<h2>Nieuwe stempels in je paspoort</h2>
+        <h1 class="titel">${af ? T("heelBezocht", deel.naam) : T("mooieReis")}</h1>
+        <p class="ballon boven">${T("reisUitslag", uitslag.goed, uitslag.van, uitslag.sterren)}</p>
+        ${nieuweStempels.length ? `<h2>${T("nieuweStempels")}</h2>
           <div class="stempelrij">${nieuweStempels.map((c) => `<figure class="zegel gehad">${vlag(c)}<figcaption>${opCode.get(c).naam}</figcaption></figure>`).join("")}</div>` : ""}
         <div class="voet">
-          <button class="knop groen nog">${ico.opnieuw} Nog een reis</button>
-          <button class="knop huis">${ico.huis} Naar huis</button>
+          <button class="knop groen nog">${ico.opnieuw} ${T("nogReis")}</button>
+          <button class="knop huis">${ico.huis} ${T("naarHuis")}</button>
         </div>
       </div>`);
     feest();
@@ -242,15 +242,15 @@
           <div class="mast">${vlag(land.code, "reus wapper")}</div>
           <div class="info">
             <h2>${land.naam}</h2>
-            <p>Hoofdstad: <strong>${land.hoofdstad}</strong></p>
+            <p>${T("hoofdstad")} <strong>${land.hoofdstad}</strong></p>
             <p class="werelddeel">${deel.naam}</p>
-            ${n === null ? "" : `<p class="niveau">${n >= 3 ? `${ico.beker} Gouden stempel` : `${ico.stempel} Stempel`} <span>${ico.ster.repeat(n)}</span></p>`}
+            ${n === null ? "" : `<p class="niveau">${n >= 3 ? `${ico.beker} ${T("goudenStempel")}` : `${ico.stempel} ${T("stempel")}`} <span>${ico.ster.repeat(n)}</span></p>`}
           </div>
         </div>
         <div class="plek"></div>
         <div class="weetjes">
-          <div class="weetje">${Teken.dier(land.dier)}<div><h3>Dieren</h3><p>${land.dierWeetje}</p></div></div>
-          <div class="weetje eten">${Teken.eten(land.eten)}<div><h3>Smikkelen</h3><p>${land.etenWeetje}</p></div></div>
+          <div class="weetje">${Teken.dier(land.dier)}<div><h3>${T("dieren")}</h3><p>${land.dierWeetje}</p></div></div>
+          <div class="weetje eten">${Teken.eten(land.eten)}<div><h3>${T("eten")}</h3><p>${land.etenWeetje}</p></div></div>
         </div>
       </article>`;
     const kaart = WereldKaart.maak(houder.querySelector(".plek"), {
@@ -272,9 +272,9 @@
     open = document.createElement("div");
     open.className = "venster";
     open.innerHTML = `<div class="blad" role="dialog" aria-label="${veilig(land.naam)}">
-      <button class="rond sluit" aria-label="Sluiten">${ico.sluit}</button>
+      <button class="rond sluit" aria-label="${T("sluiten")}">${ico.sluit}</button>
       <div class="inhoud"></div>
-      ${heeft(code) ? "" : `<div class="voet"><button class="knop groen verdien">${ico.stempel} Verdien de stempel</button></div>`}
+      ${heeft(code) ? "" : `<div class="voet"><button class="knop groen verdien">${ico.stempel} ${T("verdien")}</button></div>`}
     </div>`;
     document.body.appendChild(open);
     vulKaartje(open.querySelector(".inhoud"), land);
@@ -282,7 +282,7 @@
     open.addEventListener("click", (e) => { if (e.target === open) sluitKaartje(); });
     op(".verdien", () => {
       Spellen.ronde({
-        titel: "Verdien de stempel",
+        titel: T("verdien"),
         vragen: [{ code, soort: "naam" }],
         terug: ververs,
         klaar: () => { ververs(); toonLand(code, ververs); feest(); }
@@ -293,15 +293,15 @@
   /* ---------- paspoort ---------- */
   function paspoort(deelId = WERELDDELEN[0].id) {
     const deel = deelVan.get(deelId);
-    const lijst = landenVan(deelId).slice().sort((a, b) => a.naam.localeCompare(b.naam, "nl"));
+    const lijst = landenVan(deelId).slice().sort((a, b) => a.naam.localeCompare(b.naam, T.taal));
     const goud = LANDEN.filter((l) => Opslag.niveau(l.code) >= 3).length;
-    scherm(`${balk("Mijn paspoort", `<span class="pil">${ico.stempel} ${aantal(LANDEN)}</span><span class="pil">${ico.beker} ${goud}</span>`)}
+    scherm(`${balk(T("paspoort"), `<span class="pil">${ico.stempel} ${aantal(LANDEN)}</span><span class="pil">${ico.beker} ${goud}</span>`)}
       <div class="tabs">${WERELDDELEN.map((d) => {
         const l = landenVan(d.id);
         return `<button class="pil tab ${d.id === deelId ? "actief" : ""}" data-deel="${d.id}" style="--kleur:${d.kleur}">${Teken.dier(d.dier)} ${d.naam} <small>${aantal(l)}/${l.length}</small></button>`;
       }).join("")}</div>
       <section class="bladzijde" style="--kleur:${deel.kleur}">
-        <p class="zacht midden">Goud verdien je door een vlag drie keer goed te raden.</p>
+        <p class="zacht midden">${T("goudUitleg")}</p>
         <div class="boekje">${lijst.map((l) => `
           <button class="zegel ${stempelKlasse(l.code) || "leeg"}" data-code="${l.code}">
             ${vlag(l.code)}<span>${l.naam}</span></button>`).join("")}</div>
@@ -313,15 +313,15 @@
 
   /* ---------- wereldkaart ---------- */
   function wereldkaart(vak) {
-    scherm(`${balk("Wereldkaart", `<span class="pil">${ico.stempel} ${aantal(LANDEN)}</span>`)}
+    scherm(`${balk(T("wereldkaart"), `<span class="pil">${ico.stempel} ${aantal(LANDEN)}</span>`)}
       <div class="tabs">
-        <button class="pil tab" data-deel="">Alles</button>
+        <button class="pil tab" data-deel="">${T("alles")}</button>
         ${WERELDDELEN.map((d) => `<button class="pil tab" data-deel="${d.id}" style="--kleur:${d.kleur}">${Teken.dier(d.dier)} ${d.naam}</button>`).join("")}
       </div>
       <div class="kaartvlak">
-        <div class="zoomknoppen"><button class="rond in" aria-label="Inzoomen">${ico.plus}</button><button class="rond uit" aria-label="Uitzoomen">${ico.min}</button></div>
+        <div class="zoomknoppen"><button class="rond in" aria-label="${T("inzoomen")}">${ico.plus}</button><button class="rond uit" aria-label="${T("uitzoomen")}">${ico.min}</button></div>
       </div>
-      <p class="legenda">Tik op een land! <span class="blok licht"></span> nog niet <span class="blok fel"></span> stempel <span class="blok goud"></span> goud</p>`, "vol");
+      <p class="legenda">${T("legenda")}</p>`, "vol");
     let huidig = vak || deelVan.get("europa").vak;
     const kaart = WereldKaart.maak(app.querySelector(".kaartvlak"), {
       klasse: stempelKlasse,
@@ -341,11 +341,11 @@
   function ouderSlot() {
     const a = 6 + Math.floor(Math.random() * 4);
     const b = 6 + Math.floor(Math.random() * 4);
-    scherm(`${balk("Voor ouders")}
+    scherm(`${balk(T("voorOuders"))}
       <form class="paneel">
-        <label for="som">Even controleren: hoeveel is ${a} × ${b}?</label>
+        <label for="som">${T("controle", a, b)}</label>
         <input id="som" inputmode="numeric" autocomplete="off">
-        <button class="knop groen">Verder</button>
+        <button class="knop groen">${T("verder")}</button>
       </form>`);
     op(".terug", thuis);
     app.querySelector("form").addEventListener("submit", (e) => {
@@ -358,46 +358,61 @@
   function ouders(melding = "") {
     const inst = Opslag.instellingen();
     const s = Opslag.speler();
-    scherm(`${balk("Voor ouders")}
+    const aanUit = (aan) => T(aan ? "aan" : "uit");
+    scherm(`${balk(T("voorOuders"))}
       <div class="paneel">
         ${melding ? `<p class="melding">${melding}</p>` : ""}
-        <h2>Instellingen</h2>
-        <button class="knop schakel" data-naam="geluid">Geluidjes: ${inst.geluid ? "aan" : "uit"}</button>
-        <button class="knop schakel" data-naam="vanzelfVerder">Na een goed antwoord vanzelf verder na 1 seconde: ${inst.vanzelfVerder ? "aan" : "uit"}</button>
-        <p class="zacht">Hoor je niets op de iPad? Zet dan de stille modus uit.</p>
+        <h2>${T("instellingen")}</h2>
+        <button class="knop schakel" data-naam="geluid">${T("geluid", aanUit(inst.geluid))}</button>
+        <button class="knop schakel" data-naam="vanzelfVerder">${T("vanzelf", aanUit(inst.vanzelfVerder))}</button>
+        <p class="zacht">${T("stil")}</p>
 
-        <h2>Op het beginscherm zetten</h2>
-        <p>Open het spel in Safari, tik op het deelknopje en kies <strong>Zet op beginscherm</strong>.
-        Zo voelt het als een echte app en wist Safari de stempels niet na een tijdje niet spelen.
-        Het icoon op het beginscherm heeft een eigen opslag: zet het er dus op vóór het eerste spel.</p>
+        <h2>${T("taal")}</h2>
+        <div class="voet links">
+          <button class="knop taalknop ${T.taal === "nl" ? "groen" : ""}" data-taal="nl">Nederlands</button>
+          <button class="knop taalknop ${T.taal === "en" ? "groen" : ""}" data-taal="en">English</button>
+        </div>
+        <p class="zacht">${T("taalUitleg")}</p>
 
-        <h2>Reservekopie</h2>
-        <p>De stempels staan alleen op dit apparaat. Kopieer de code en bewaar hem bijvoorbeeld in Notities.</p>
-        <textarea id="code" rows="4" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Reservecode"></textarea>
+        ${IN_APP ? "" : `<h2>${T("beginscherm")}</h2>
+        <p>${T("beginschermUitleg")}</p>`}
+
+        <h2>${T("reserve")}</h2>
+        <p>${T("reserveUitleg")}</p>
+        <textarea id="code" rows="4" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="${T("reserveCode")}"></textarea>
         <div class="voet">
-          <button class="knop maak">Toon en kopieer code</button>
-          <button class="knop terugzet">Zet code terug</button>
+          <button class="knop maak">${T("toonCode")}</button>
+          <button class="knop terugzet">${T("zetTerug")}</button>
         </div>
 
-        <h2>Speler wissen</h2>
-        <button class="knop rood wis">Wis ${veilig(s.naam)} en alle stempels</button>
+        ${s ? `<h2>${T("wisKop")}</h2>
+        <button class="knop rood wis">${T("wis", veilig(s.naam))}</button>` : ""}
+
+        <h2>${T("over")}</h2>
+        <p>${T("overUitleg")}</p>
+        <p class="zacht">${T("bronnen")}</p>
       </div>`);
     op(".terug", thuis);
+    op(".taalknop", (el) => {
+      if (el.dataset.taal === T.taal) return;
+      T.zet(el.dataset.taal);
+      location.reload();
+    });
     op(".schakel", (el) => { Opslag.zetInstelling(el.dataset.naam, !inst[el.dataset.naam]); ouders(); });
     const veld = app.querySelector("#code");
     op(".maak", (el) => {
       veld.value = Opslag.exporteer();
       veld.select();
-      navigator.clipboard?.writeText(veld.value).then(() => { el.textContent = "Gekopieerd!"; }, () => {});
+      navigator.clipboard?.writeText(veld.value).then(() => { el.textContent = T("gekopieerd"); }, () => {});
     });
     op(".terugzet", () => {
       const n = Opslag.importeer(veld.value);
-      ouders(n ? `Gelukt: ${n} speler(s) teruggezet.` : "Dat is geen geldige code.");
+      ouders(n ? T("teruggezet", n) : T("geenCode"));
     });
     op(".wis", (el) => {
       if (!el.dataset.zeker) {
         el.dataset.zeker = "1";
-        el.textContent = "Zeker weten? Tik nog een keer om te wissen";
+        el.textContent = T("zeker");
         return;
       }
       Opslag.verwijderSpeler(s.id);
@@ -409,10 +424,18 @@
     opCode, deelVan, app, veilig, vlag, schud, landenVan, heeft, scherm, op, balk, meter,
     straks, feest, thuis, deelTegels,
     start() {
+      // Na herladen (taal wisselen, opslag terugzetten) bovenaan beginnen
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       Plaatjes.landschap();
+      const draai = document.createElement("div");
+      draai.className = "draai";
+      draai.innerHTML = `<div class="pipvak">${pip("blij")}</div><p class="ballon boven">${T("draai")}</p>`;
+      document.body.appendChild(draai);
       if (Opslag.speler()) thuis();
       else spelerKiezen();
-      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.Bewaar?.herstel(); // alleen in de app
+      if (!IN_APP && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
+
         navigator.serviceWorker.register("sw.js").catch(() => {});
       }
     }

@@ -1,3 +1,7 @@
 .vercel
 .env*
 .DS_Store
+
+# De apps: www/ wordt gemaakt door npm run app:build
+www
+node_modules

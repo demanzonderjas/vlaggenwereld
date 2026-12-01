@@ -13,7 +13,7 @@
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "wereld" + (vast ? " vast" : ""));
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", "Wereldkaart");
+    svg.setAttribute("aria-label", T("wereldkaart"));
 
     let inhoud = `<path class="land overig" d="${overig}"/>`;
     for (const l of alle) {
