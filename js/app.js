@@ -137,10 +137,10 @@
         </div>
       </section>
       <nav class="menu thuis">
-        <button class="tegel kleur blauw reis">${Plaatjes.reis()}<span>${T("opReis")}</span><small>${T("opReisUitleg")}</small></button>
         <button class="tegel kleur paars spellen">${Plaatjes.spellen()}<span>${T("spelletjes")}</span><small>${T("spelletjesUitleg")}</small></button>
         <button class="tegel kleur groen kaartknop">${Plaatjes.kaart()}<span>${T("wereldkaart")}</span><small>${T("wereldkaartUitleg")}</small></button>
         <button class="tegel kleur rood boek">${Plaatjes.paspoort()}<span>${T("paspoort")}</span><small>${T("paspoortUitleg")}</small></button>
+        <button class="tegel kleur blauw reis">${Plaatjes.reis()}<span>${T("opReis")}</span><small>${T("opReisUitleg")}</small></button>
       </nav>
       ${Opslag.werktOpslaan() ? "" : `<p class="waarschuwing">${T("geenOpslag")}</p>`}
       <button class="ouders-knop">${T("voorOuders")}</button>`);
