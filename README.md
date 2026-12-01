@@ -1,6 +1,6 @@
-# Vlaggenwereld
+# Vlaggenwereld / Flag World
 
-Een vlaggenspel voor kinderen: alle 195 landen, met hoofdstad, plek op de wereld en een weetje over een dier en over eten. Gemaakt voor de iPad.
+Een vlaggenspel voor kinderen: alle 195 landen, met hoofdstad, plek op de wereld en een weetje over een dier en over eten. In het Nederlands en het Engels, voor iPad, telefoon en computer, als website en als app.
 
 ## Spelen
 
@@ -24,7 +24,29 @@ De code staat op https://github.com/demanzonderjas/vlaggenwereld. Elke push naar
 vercel deploy --prod
 ```
 
-`.vercelignore` houdt `tools/`, `.claude/`, `.env*` en deze README offline.
+`.vercelignore` houdt `tools/`, `.claude/`, `.env*`, de apps en deze README offline.
+
+## Talen
+
+Alle teksten van het spel staan in `js/taal.js`, de Engelse landen, hoofdsteden en weetjes in `js/data/countries-en.js`. Het spel volgt de taal van het apparaat (wie al speelde houdt Nederlands); onder *Voor ouders* kun je wisselen. Een nieuwe tekst: zet hem in beide talen in `js/taal.js`.
+
+## De apps (iOS en Android)
+
+Dezelfde bestanden in een app (Capacitor 8). `npm install` één keer, daarna:
+
+```bash
+npm run app:build
+```
+
+Dat zet het spel in `www/` (`tools/maak-www.js`, met `js/capacitor.js` en `js/app-native.js` erbij) en kopieert het naar `ios/` en `android/`. Daarna `npx cap open ios` of `npx cap open android`.
+
+- Bundle id `org.puzzel.vlaggenwereld`, Apple-team 8SKCX47WYD. App Store Connect: app "Vlaggenwereld", TestFlight-groep "Familie".
+- In de app gaan de stempels ook naar de eigen opslag van de app (Preferences): iOS kan de opslag van de webview opruimen. Staat er niets in de webview, dan komt alles daarvandaan terug.
+- Telefoons staan altijd rechtop, tablets mogen alle kanten op. De terugknop van Android doet hetzelfde als de terugknop in het spel.
+- Naam onder het icoon: Vlaggenwereld (Nederlands), Flag World (Engels).
+- Icoon en opstartscherm: `npm run app:iconen`.
+- Een nieuwe versie naar TestFlight: verhoog `CURRENT_PROJECT_VERSION` (en bij een nieuwe versie `MARKETING_VERSION`) in Xcode, `npm run app:build`, dan `xcodebuild archive` en `-exportArchive` met `method app-store-connect` en `destination upload`.
+- Privacy: `privacy.html` (op de website, voor de stores).
 
 ## Bewaren
 
@@ -38,6 +60,8 @@ Stempels staan in de opslag van de browser op dat apparaat, per speler. Via *Voo
 | `js/tekeningen.js` | alle getekende dieren en gerechten |
 | `js/plaatjes.js` | Pip, tegels en landschap |
 | `js/app.js`, `js/spellen.js` | schermen en spelletjes |
+| `js/taal.js`, `js/data/countries-en.js` | Nederlandse en Engelse teksten |
+| `ios/`, `android/`, `capacitor.config.json` | de apps |
 | `css/stijl.css` | vormgeving |
 | `tools/` | kaart en iconen opnieuw maken; `tekeningen.html` toont alle tekeningen |
 
