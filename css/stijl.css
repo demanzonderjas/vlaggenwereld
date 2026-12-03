@@ -455,3 +455,22 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 
 /* In de app: een vaste strook achter de klok, zodat er niets onder doorschuift (op de website is die 0 hoog) */
 body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #9fdcff; z-index: 25; pointer-events: none; }
+
+/* Vlaggen of hoofdsteden oefenen: twee knoppen boven de spelletjes */
+.modus { display: flex; justify-content: center; gap: 10px; margin: -4px 0 16px; flex-wrap: wrap; }
+.modusknop { min-height: 52px; font-size: 1.15rem; padding: 4px 22px; }
+.modusknop.actief { background: var(--goud); transform: translateY(-2px) rotate(-1.5deg); }
+.modusknop .ico { width: 1.3em; height: 1.3em; }
+
+/* Memory met hoofdsteden: vlag met landnaam eronder, en de stad met een sterretje */
+.memory.hs .mkaart .voor { flex-direction: column; gap: 4px; padding: 6px; }
+.memory.hs .mkaart .voor .vlag { width: auto; max-width: 100%; max-height: 72%; flex: 0 1 auto; min-height: 0; }
+.memory.hs .mkaart .onder { font-weight: 800; font-size: clamp(0.7rem, 2.2vw, 1.05rem); line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+.memory.hs .mkaart .stad { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #b3541e; }
+.memory.hs .mkaart .stad .ico { width: 1.4em; height: 1.4em; }
+/* "Zoek de hoofdstad" heeft net als "Welk land?" een grote vlag met namen eronder */
+@media (orientation: landscape) and (max-height: 860px) {
+  .soort-vlag.hs { gap: 12px; margin-top: 6px; }
+  .soort-vlag.hs .lijst { width: min(300px, 28vh); }
+  .soort-vlag.hs .optie { min-height: 66px; padding: 8px; }
+}

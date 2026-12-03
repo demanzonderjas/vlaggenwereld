@@ -153,10 +153,11 @@
   }
 
   /* ---------- op reis ---------- */
-  function deelTegels() {
+  // De werelddelen als tegels; telt standaard de stempels, of wat `telt` zegt (bijv. hoofdsteden)
+  function deelTegels(telt = (code) => heeft(code)) {
     return WERELDDELEN.map((d) => {
       const lijst = landenVan(d.id);
-      const n = aantal(lijst);
+      const n = lijst.filter((l) => telt(l.code)).length;
       return `<button class="tegel deel" data-deel="${d.id}" style="--kleur:${d.kleur}">
         ${Plaatjes.deel(d)}${Teken.dier(d.dier)}<span>${d.naam}</span>
         <small>${T("van", n, lijst.length)}${n === lijst.length ? T("klaarDeel") : ""}</small>${meter(n, lijst.length)}</button>`;

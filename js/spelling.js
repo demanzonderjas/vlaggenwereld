@@ -72,35 +72,57 @@
 
   const ruimte = (lengte) => (lengte <= 4 ? 1 : lengte <= 8 ? 2 : 3);
 
-  const vormen = new Map(LANDEN.map((l) => [l.code, [l.naam, ...(OOK[l.code] || [])].map(klank)]));
-
-  // Uitkomst: { goed, precies, ander } — ander = het land dat ze bedoelde, als het een ander land is
-  function vergelijk(invoer, code) {
-    const typ = klank(invoer);
-    const naam = window.VLAG_DATA.LANDEN.find((l) => l.code === code).naam;
-    const precies = invoer.trim().toLowerCase() === naam.toLowerCase();
-    if (!typ) return { goed: false, precies: false, ander: null };
-
-    const eigen = vormen.get(code);
-    const bijDoel = Math.min(...eigen.map((v) => afstand(typ, v)));
-    let bijAnder = Infinity;
-    let ander = null;
-    for (const [c, lijst] of vormen) {
-      if (c === code) continue;
-      const d = Math.min(...lijst.map((v) => afstand(typ, v)));
-      if (d < bijAnder) { bijAnder = d; ander = c; }
+  // Andere namen voor hoofdsteden. Ook de Nederlandse en Engelse naam tellen allebei,
+  // en "Mexico-Stad" / "Mexico City" mag ook gewoon "Mexico" zijn.
+  const HS_OOK = {
+    ua: ["Kiev", "Kiëv"], in: ["Delhi"], us: ["Washington"], lk: ["Kotte"], mm: ["Naypyitaw"],
+    kz: ["Nur-Sultan"], va: ["Vaticaan", "Vatican"], kw: ["Koeweit", "Kuwait"]
+  };
+  const EN = window.VLAG_EN?.landen || {};
+  const hoofdstadNamen = (l) => {
+    const namen = [l.hoofdstad, l.hoofdstadNl, EN[l.code]?.[1], ...(HS_OOK[l.code] || [])].filter(Boolean);
+    for (const n of [...namen]) {
+      const kort = n.replace(/[-\s](stad|city)$/i, "");
+      if (kort !== n) namen.push(kort);
     }
+    return namen;
+  };
 
-    const passend = eigen.reduce((a, b) => (afstand(typ, a) <= afstand(typ, b) ? a : b));
-    if (bijDoel <= ruimte(passend.length) && bijDoel <= bijAnder) return { goed: true, precies, ander: null };
+  // Een vergelijker voor een rij namen per land: de landen zelf, of hun hoofdsteden
+  function maak(namenVan, hoofdnaam) {
+    const vormen = new Map(LANDEN.map((l) => [l.code, namenVan(l).map(klank).filter(Boolean)]));
 
-    // Het begin van een lange naam is genoeg als geen ander land zo begint ("Bosnië", "Papoea")
-    const begin = (v) => typ.length >= 5 && v.startsWith(typ);
-    const anderBegin = [...vormen].some(([c, lijst]) => c !== code && lijst.some(begin));
-    if (eigen.some(begin) && !anderBegin) return { goed: true, precies, ander: null };
+    // Uitkomst: { goed, precies, ander } — ander = het land dat ze bedoelde, als het een ander land is
+    return function vergelijk(invoer, code) {
+      const typ = klank(invoer);
+      const naam = hoofdnaam(LANDEN.find((l) => l.code === code));
+      const precies = invoer.trim().toLowerCase() === naam.toLowerCase();
+      if (!typ) return { goed: false, precies: false, ander: null };
 
-    return { goed: false, precies: false, ander: bijAnder === 0 ? ander : null };
+      const eigen = vormen.get(code);
+      const bijDoel = Math.min(...eigen.map((v) => afstand(typ, v)));
+      let bijAnder = Infinity;
+      let ander = null;
+      for (const [c, lijst] of vormen) {
+        if (c === code) continue;
+        const d = Math.min(...lijst.map((v) => afstand(typ, v)));
+        if (d < bijAnder) { bijAnder = d; ander = c; }
+      }
+
+      const passend = eigen.reduce((a, b) => (afstand(typ, a) <= afstand(typ, b) ? a : b));
+      if (bijDoel <= ruimte(passend.length) && bijDoel <= bijAnder) return { goed: true, precies, ander: null };
+
+      // Het begin van een lange naam is genoeg als niets anders zo begint ("Bosnië", "Papoea")
+      const begin = (v) => typ.length >= 5 && v.startsWith(typ);
+      const anderBegin = [...vormen].some(([c, lijst]) => c !== code && lijst.some(begin));
+      if (eigen.some(begin) && !anderBegin) return { goed: true, precies, ander: null };
+
+      return { goed: false, precies: false, ander: bijAnder === 0 ? ander : null };
+    };
   }
 
-  window.Spelling = { vergelijk, klank, afstand };
+  const vergelijk = maak((l) => [l.naam, ...(OOK[l.code] || [])], (l) => l.naam);
+  const vergelijkHoofdstad = maak(hoofdstadNamen, (l) => l.hoofdstad);
+
+  window.Spelling = { vergelijk, vergelijkHoofdstad, klank, afstand };
 })();

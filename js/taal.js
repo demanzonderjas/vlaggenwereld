@@ -26,6 +26,7 @@
     const { LANDEN, WERELDDELEN } = window.VLAG_DATA;
     for (const land of LANDEN) {
       const rij = EN.landen[land.code];
+      land.hoofdstadNl = land.hoofdstad; // telt in het typspel ook
       if (rij) [land.naam, land.hoofdstad, land.dierWeetje, land.etenWeetje] = rij;
     }
     for (const deel of WERELDDELEN) deel.naam = EN.delen[deel.id] || deel.naam;
@@ -57,7 +58,7 @@
       nogTot: (n, rang) => `Nog ${n} tot ${rang}!`,
       helewereld: "Je kent de hele wereld!",
       opReis: "Op reis", opReisUitleg: "Ontdek nieuwe landen",
-      spelletjes: "Spelletjes", spelletjesUitleg: "Oefen je vlaggen",
+      spelletjes: "Spelletjes", spelletjesUitleg: "Vlaggen en hoofdsteden",
       wereldkaart: "Wereldkaart", wereldkaartUitleg: "Waar ben je geweest?",
       paspoort: "Mijn paspoort", paspoortUitleg: "Al je stempels",
       geenOpslag: "Let op: op dit apparaat kan het spel nu niets bewaren.",
@@ -160,7 +161,32 @@
       rondeUitslag: (g, v, s) => `${g} van de ${v} in één keer goed. ${meer(s, "ster", "sterren")} erbij!`,
       klaar: "Klaar!",
       nogKeer: "Nog een keer",
-      anderSpel: "Ander spel"
+      anderSpel: "Ander spel",
+      // de hele wereld en de hoofdsteden
+      heleWereld: "Hele wereld",
+      watOefenen: "Wat wil je oefenen?",
+      modusVlag: "Vlaggen",
+      modusHs: "Hoofdsteden",
+      spellenHs: {
+        vlag: ["Zoek de hoofdstad", "Wat is de hoofdstad van het land?"],
+        naam: ["Welk land?", "Van welk land is deze hoofdstad?"],
+        kaart: ["Waar ligt het?", "Tik het land van de hoofdstad aan"],
+        letters: ["Letterpuzzel", "Spel de naam van de hoofdstad"],
+        typen: ["Typ de hoofdstad", "Weet je de hoofdstad? Schrijf hem op!"],
+        memory: ["Memory", "Zoek land en hoofdstad bij elkaar"]
+      },
+      hsVan: (land) => `Wat is de hoofdstad van <em>${land}</em>?`,
+      hsWelkLand: (stad) => `Van welk land is <em>${stad}</em> de hoofdstad?`,
+      hsWaar: (stad) => `Waar ligt <em>${stad}</em>?`,
+      hsDitIs: (stad, land) => `${stad} is de hoofdstad van ${land}.`,
+      hsMis: (stad, land) => `${stad} is de hoofdstad van ${land}. Probeer nog eens!`,
+      hsLandMis: (land, stad) => `De hoofdstad van ${land} is ${stad}. Probeer nog eens!`,
+      hsKaartMis: (land, stad) => `Daar ligt ${land}, met ${stad}. Probeer nog eens!`,
+      hsTypVeld: "Typ hier de hoofdstad",
+      hsNaamVeld: "Naam van de hoofdstad",
+      hsMemoryUitleg: "Zoek steeds het land en de hoofdstad die bij elkaar horen.",
+      lastigHs: "Lastige hoofdsteden",
+      geenLastigHs: "Nog geen lastige hoofdsteden"
     },
 
     en: {
@@ -184,7 +210,7 @@
       nogTot: (n, rang) => `${n} more to ${rang}!`,
       helewereld: "You know the whole world!",
       opReis: "Travel", opReisUitleg: "Discover new countries",
-      spelletjes: "Games", spelletjesUitleg: "Practice your flags",
+      spelletjes: "Games", spelletjesUitleg: "Flags and capitals",
       wereldkaart: "World map", wereldkaartUitleg: "Where have you been?",
       paspoort: "My passport", paspoortUitleg: "All your stamps",
       geenOpslag: "Heads up: the game can't save anything on this device right now.",
@@ -282,7 +308,31 @@
       rondeUitslag: (g, v, s) => `${g} of ${v} right the first time. ${meer(s, "more star", "more stars")}!`,
       klaar: "All done!",
       nogKeer: "Play again",
-      anderSpel: "Other game"
+      anderSpel: "Other game",
+      heleWereld: "Whole world",
+      watOefenen: "What do you want to practice?",
+      modusVlag: "Flags",
+      modusHs: "Capitals",
+      spellenHs: {
+        vlag: ["Find the capital", "What's the country's capital?"],
+        naam: ["Which country?", "Whose capital is this?"],
+        kaart: ["Where is it?", "Tap the capital's country"],
+        letters: ["Letter puzzle", "Spell the capital's name"],
+        typen: ["Type the capital", "Know the capital? Write it down!"],
+        memory: ["Memory", "Match countries and capitals"]
+      },
+      hsVan: (land) => `What's the capital of <em>${land}</em>?`,
+      hsWelkLand: (stad) => `<em>${stad}</em> is the capital of which country?`,
+      hsWaar: (stad) => `Where is <em>${stad}</em>?`,
+      hsDitIs: (stad, land) => `${stad} is the capital of ${land}.`,
+      hsMis: (stad, land) => `${stad} is the capital of ${land}. Try again!`,
+      hsLandMis: (land, stad) => `The capital of ${land} is ${stad}. Try again!`,
+      hsKaartMis: (land, stad) => `That's ${land}, with ${stad}. Try again!`,
+      hsTypVeld: "Type the capital here",
+      hsNaamVeld: "Name of the capital",
+      hsMemoryUitleg: "Find each country and the capital that goes with it.",
+      lastigHs: "Tricky capitals",
+      geenLastigHs: "No tricky capitals yet"
     }
   };
 
@@ -293,6 +343,14 @@
     return typeof t === "function" ? t(...waarden) : t;
   }
   T.taal = taal;
+  // Een land midden in een zin, met lidwoord waar dat hoort: "het Verenigd Koninkrijk", "the Bahamas".
+  // T.Land: aan het begin van een zin.
+  const LIDWOORD = {
+    nl: { gb: "het", ae: "de", ph: "de", mv: "de", cf: "de", sc: "de", km: "de", us: "de", bs: "de", do: "de", sb: "de", mh: "de" },
+    en: Object.fromEntries("nl gb ae ph mv cd cg cf sc km us bs do sb mh gm".split(" ").map((c) => [c, "the"]))
+  };
+  T.land = (land) => (LIDWOORD[taal][land.code] ? `${LIDWOORD[taal][land.code]} ${land.naam}` : land.naam);
+  T.Land = (land) => { const t = T.land(land); return t[0].toUpperCase() + t.slice(1); };
   T.ook = taal === "en" ? EN.ook : null; // andere namen voor het typspel
   T.zet = (nieuw) => {
     try { localStorage.setItem(SLEUTEL, nieuw); } catch { /* niets aan te doen */ }

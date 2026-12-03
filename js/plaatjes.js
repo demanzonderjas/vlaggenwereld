@@ -152,5 +152,13 @@
     document.body.prepend(doos);
   }
 
-  window.Plaatjes = { pip, reis, spellen, kaart, paspoort, spel, deel, ico, landschap, medaille, vliegtuig: () => svg("-48 -40 88 80", vliegtuig, "ico") };
+  // De hele wereld als één vorm, voor de tegel "Hele wereld"
+  function wereld() {
+    const [x, y, b, h] = window.Projectie.vak([-169, -57, 190, 83]);
+    const paden = Object.values(window.KAART.landen).join("") + window.KAART.overig;
+    return `<svg class="vorm" viewBox="${x} ${y} ${b} ${h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="${paden}" fill-rule="evenodd"/></svg>`;
+  }
+
+  window.Plaatjes = { pip, reis, spellen, kaart, paspoort, spel, deel, wereld, ico, landschap, medaille, vliegtuig: () => svg("-48 -40 88 80", vliegtuig, "ico") };
 })();

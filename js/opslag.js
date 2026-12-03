@@ -1,6 +1,7 @@
 /* Bewaart spelers en hun stempels in de browser (localStorage).
    Een land in speler.landen = stempel verdiend. n = 0..3, bij 3 is de stempel goud.
-   m = hoe vaak dit land fout ging. */
+   m = hoe vaak dit land fout ging.
+   speler.hoofdsteden houdt hetzelfde bij voor de hoofdsteden (soort "hs"), los van de vlaggen. */
 (function () {
   const SLEUTEL = "vlaggenspel-v1";
   const DAG = 864e5;
@@ -13,16 +14,20 @@
     if (!ruw || typeof ruw !== "object") return uit;
     for (const s of Array.isArray(ruw.spelers) ? ruw.spelers : []) {
       if (!s || typeof s.naam !== "string") continue;
-      const landen = {};
-      for (const [code, v] of Object.entries(s.landen || {})) {
-        if (codes.has(code) && v) landen[code] = { n: Math.min(3, Math.max(0, v.n | 0)), t: Number(v.t) || 0, m: Math.max(0, v.m | 0) };
-      }
+      const lijst = (ruw) => {
+        const uit = {};
+        for (const [code, v] of Object.entries(ruw || {})) {
+          if (codes.has(code) && v) uit[code] = { n: Math.min(3, Math.max(0, v.n | 0)), t: Number(v.t) || 0, m: Math.max(0, v.m | 0) };
+        }
+        return uit;
+      };
       uit.spelers.push({
         id: String(s.id || Date.now()).replace(/[^\w-]/g, ""),
         naam: s.naam.slice(0, 20),
         dier: /^[a-z]{1,16}$/.test(s.dier) ? s.dier : "vos",
         sterren: Math.max(0, s.sterren | 0),
-        landen
+        landen: lijst(s.landen),
+        hoofdsteden: lijst(s.hoofdsteden)
       });
     }
     uit.actief = uit.spelers.some((s) => s.id === ruw.actief) ? ruw.actief : null;
@@ -51,6 +56,8 @@
   }
 
   const speler = () => data.spelers.find((s) => s.id === data.actief) || null;
+  // De vlaggen (stempels) of de hoofdsteden van een speler
+  const van = (s, soort) => (soort === "hs" ? s?.hoofdsteden : s?.landen);
 
   window.Opslag = {
     speler,
@@ -62,7 +69,7 @@
       bewaar();
     },
     maakSpeler(naam, dier) {
-      const s = { id: "s" + Date.now().toString(36), naam: naam.slice(0, 20), dier, sterren: 0, landen: {} };
+      const s = { id: "s" + Date.now().toString(36), naam: naam.slice(0, 20), dier, sterren: 0, landen: {}, hoofdsteden: {} };
       data.spelers.push(s);
       data.actief = s.id;
       bewaar();
@@ -78,8 +85,8 @@
       if (data.actief === id) data.actief = null;
       bewaar();
     },
-    // null = nog geen stempel
-    niveau: (code) => speler()?.landen[code]?.n ?? null,
+    // null = nog geen stempel (of: deze hoofdstad nog nooit gehad)
+    niveau: (code, soort) => van(speler(), soort)?.[code]?.n ?? null,
     stempel(code) {
       const s = speler();
       if (s.landen[code]) return false;
@@ -87,11 +94,12 @@
       bewaar();
       return true;
     },
-    antwoord(code, goed) {
+    antwoord(code, goed, soort) {
       const s = speler();
-      const land = s.landen[code];
+      const lijst = van(s, soort);
+      const land = lijst[code];
       if (goed) {
-        s.landen[code] = { n: Math.min(3, (land?.n || 0) + 1), t: Date.now(), m: land?.m || 0 };
+        lijst[code] = { n: Math.min(3, (land?.n || 0) + 1), t: Date.now(), m: land?.m || 0 };
         s.sterren += 1;
       } else if (land) {
         land.n = Math.max(0, land.n - 1);
@@ -99,18 +107,18 @@
         land.m = (land.m || 0) + 1;
       } else {
         // Ook een nieuw land dat fout ging onthouden we, zodat het snel terugkomt
-        s.landen[code] = { n: 0, t: 0, m: 1 };
+        lijst[code] = { n: 0, t: 0, m: 1 };
       }
       bewaar();
     },
     // Een keer fout gegaan en nog niet twee keer goed geraden sindsdien
-    lastig(code) {
-      const land = speler()?.landen[code];
+    lastig(code, soort) {
+      const land = van(speler(), soort)?.[code];
       return !!land && land.m > 0 && land.n < 2;
     },
     // Hoe hoger, hoe dringender om te herhalen
-    dringend(code) {
-      const land = speler()?.landen[code];
+    dringend(code, soort) {
+      const land = van(speler(), soort)?.[code];
       if (!land) return 0;
       return (Date.now() - land.t) / DAG - WACHT[land.n] + (3 - land.n);
     },
@@ -130,8 +138,10 @@
           continue;
         }
         oud.sterren = Math.max(oud.sterren, s.sterren);
-        for (const [code, v] of Object.entries(s.landen)) {
-          if (!oud.landen[code] || oud.landen[code].n < v.n) oud.landen[code] = v;
+        for (const soort of ["landen", "hoofdsteden"]) {
+          for (const [code, v] of Object.entries(s[soort])) {
+            if (!oud[soort][code] || oud[soort][code].n < v.n) oud[soort][code] = v;
+          }
         }
       }
       bewaar();
