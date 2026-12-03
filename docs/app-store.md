@@ -106,7 +106,8 @@ categorie Onderwijs + Spellen (Trivia), leeftijd 4+ (Korea vraagt eventueel een 
 "geen gegevens verzameld", gratis, 174 landen zonder het vasteland van China, automatisch uitbrengen
 na goedkeuring. De afbeeldingen tonen nog niet de Puzzel.org-balk onderaan.
 
-**Google Play** (ontwikkelaar Puzzel.org 6962953875533872303, app 4974814589559079336):
+**Google Play:** 1.0 op 3 december 2026 ingediend ter beoordeling (meestal binnen 7 dagen; beheerd
+publiceren staat uit, dus live zodra goedgekeurd). Ontwikkelaar Puzzel.org 6962953875533872303, app 4974814589559079336:
 - Productie-release 1.0 (versionCode 1) als AAB, ondertekend met de uploadsleutel buiten de repo
   (`~/keys/vlaggenwereld/`, wachtwoorden in `~/.gradle/gradle.properties`); app-ondertekening door Google.
 - Winkelvermelding nl-NL (standaard) en en-US: teksten hierboven, icoon 512, feature graphic,
