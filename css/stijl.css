@@ -15,7 +15,14 @@
   --hoek2: 20px 28px 18px 30px / 30px 20px 28px 18px;
   --kop: "Fredoka", ui-rounded, system-ui, sans-serif;
   color-scheme: light;
+  /* De veilige randen (notch, home-balk). In de iOS-app houdt iOS ze zelf vrij (contentInset automatic),
+     daar zijn ze 0: anders komt de ruimte er dubbel. */
+  --vb: env(safe-area-inset-top);
+  --vo: env(safe-area-inset-bottom);
+  --vl: env(safe-area-inset-left);
+  --vr: env(safe-area-inset-right);
 }
+html.app-ios { --vb: 0px; --vo: 0px; --vl: 0px; --vr: 0px; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; background: #c4ecff; }
@@ -47,8 +54,8 @@ body {
 #app {
   max-width: 1100px;
   margin: 0 auto;
-  padding: calc(12px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right))
-    calc(24px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+  padding: calc(12px + var(--vb)) calc(18px + var(--vr))
+    calc(24px + var(--vo)) calc(18px + var(--vl));
 }
 #app.vol { height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: 10px; }
 
@@ -90,7 +97,7 @@ span.pil:active { transform: none; box-shadow: 0 5px 0 var(--inkt); }
 .knop.groen { background: var(--groen); color: #fff; }
 .knop.rood { background: var(--rood); color: #fff; }
 .voet { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 22px; }
-.voet.plakt { position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 3; }
+.voet.plakt { position: sticky; bottom: calc(14px + var(--vo)); z-index: 3; }
 
 .meter { height: 18px; border-radius: 99px; background: #fff; border: 2.5px solid var(--inkt); overflow: hidden; width: 100%; }
 .meter i { display: block; height: 100%; background: repeating-linear-gradient(-45deg, #ffc83d 0 10px, #ffdc73 10px 20px); transition: width 0.4s; }
@@ -200,7 +207,7 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
   .kaartje .weetjes { grid-column: 1 / -1; }
 }
 
-.venster { position: fixed; inset: 0; background: rgb(58 45 99 / 0.6); display: flex; align-items: center; justify-content: center; padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); z-index: 10; }
+.venster { position: fixed; inset: 0; background: rgb(58 45 99 / 0.6); display: flex; align-items: center; justify-content: center; padding: max(14px, var(--vb)) 14px max(14px, var(--vo)); z-index: 10; }
 .blad { position: relative; width: min(100%, 960px); max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 6px 4px 12px; }
 .blad .sluit { position: absolute; top: 18px; right: 16px; z-index: 2; }
 
@@ -390,7 +397,7 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 
 /* ---------- telefoons rechtop: alles van een vraag past op één scherm ---------- */
 @media (max-width: 560px) {
-  #app { padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
+  #app { padding-left: calc(12px + var(--vl)); padding-right: calc(12px + var(--vr)); }
   .rond { width: 48px; height: 48px; }
   .pil { min-height: 42px; padding: 2px 12px; }
   .balk { margin-bottom: 8px; gap: 8px; }
@@ -420,8 +427,8 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
   .memory { gap: 10px; }
 
   /* het goede antwoord: een kaartje dat onderaan over het scherm schuift, zodat niets verspringt */
-  .uitslag.klaar { position: fixed; left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right));
-    bottom: calc(8px + env(safe-area-inset-bottom)); margin: 0; z-index: 5; }
+  .uitslag.klaar { position: fixed; left: calc(8px + var(--vl)); right: calc(8px + var(--vr));
+    bottom: calc(8px + var(--vo)); margin: 0; z-index: 5; }
   /* behalve in "Waar ligt het?": daar zweeft het kaartje over de kaart, aan de kant zonder het goede antwoord */
   .kaartvlak > .uitslag.klaar { position: absolute; left: 8px; right: 8px; bottom: 8px; top: auto; }
   .kaartvlak > .uitslag.klaar.boven { top: 8px; bottom: auto; }
@@ -457,7 +464,7 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 }
 
 /* In de app: een vaste strook achter de klok, zodat er niets onder doorschuift (op de website is die 0 hoog) */
-body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #9fdcff; z-index: 25; pointer-events: none; }
+body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--vb); background: #9fdcff; z-index: 25; pointer-events: none; }
 
 /* Vlaggen of hoofdsteden oefenen: twee knoppen boven de spelletjes */
 .modus { display: flex; justify-content: center; gap: 10px; margin: -4px 0 16px; flex-wrap: wrap; }

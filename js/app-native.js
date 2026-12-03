@@ -6,6 +6,8 @@
 (function () {
   const cap = window.capacitorExports;
   if (!cap || !cap.Capacitor.isNativePlatform()) return;
+  // iOS houdt de veilige randen zelf vrij (capacitor.config.json: contentInset automatic), zie css/stijl.css
+  if (cap.Capacitor.getPlatform() === "ios") document.documentElement.classList.add("app-ios");
   // Let op: een plugin-object nooit uit een async functie teruggeven of awaiten (het heeft een "then")
   const Voorkeuren = cap.registerPlugin("Preferences");
   const AppPlugin = cap.registerPlugin("App");
