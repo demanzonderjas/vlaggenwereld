@@ -16,8 +16,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Upload-sleutel voor Google Play: buiten de repo (~/keys/vlaggenwereld/), wachtwoord in ~/.gradle/gradle.properties
+    signingConfigs {
+        if (project.hasProperty('VLAGGENWERELD_UPLOAD_STORE_FILE')) {
+            upload {
+                storeFile file(VLAGGENWERELD_UPLOAD_STORE_FILE)
+                storePassword VLAGGENWERELD_UPLOAD_STORE_PASSWORD
+                keyAlias VLAGGENWERELD_UPLOAD_KEY_ALIAS
+                keyPassword VLAGGENWERELD_UPLOAD_KEY_PASSWORD
+            }
+        }
+    }
     buildTypes {
         release {
+            if (project.hasProperty('VLAGGENWERELD_UPLOAD_STORE_FILE')) signingConfig signingConfigs.upload
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
