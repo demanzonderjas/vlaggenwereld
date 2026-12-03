@@ -110,6 +110,8 @@ het opstarten plus uitleg over doel, gebruik, externe diensten, regio's en mater
 Dezelfde avond opnieuw ingediend met de notities uit `docs/app-review-notes.md` in het Notes-veld
 en de video `review/demo.mp4` (vlaggenwereld.puzzel.org/review/demo.mp4, opgenomen in de
 iPad-simulator; Apple vraagt eigenlijk om een opname op een echt toestel).
+Goedgekeurd op 3 december 2026 (Accepted, eligible for distribution); door automatisch uitbrengen
+binnen 24 uur te vinden op https://apps.apple.com/app/vlaggenwereld/id6841472621.
 
 **Google Play:** 1.0 op 3 december 2026 ingediend ter beoordeling (meestal binnen 7 dagen; beheerd
 publiceren staat uit, dus live zodra goedgekeurd). Ontwikkelaar Puzzel.org 6962953875533872303, app 4974814589559079336:
