@@ -13,7 +13,7 @@ const UIT = uitArg || path.join(path.dirname(new URL(import.meta.url).pathname),
 const ADRES = "http://localhost:8765/";
 
 const TOESTELLEN = {
-  iphone: { breed: 440, hoog: 956, schaal: 3 }, // 1320 x 2868
+  iphone: { breed: 402, hoog: 874, schaal: 3 }, // 1206 x 2622: App Store Connect wil "medium display", de grotere iPhones gebruiken die ook
   ipad: { breed: 1032, hoog: 1376, schaal: 2 } // 2064 x 2752
 };
 
