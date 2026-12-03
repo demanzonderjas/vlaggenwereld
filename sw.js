@@ -2,9 +2,9 @@
 self.window = self;
 importScripts("js/data/countries.js");
 
-const CACHE = "vlaggenwereld-10";
+const CACHE = "vlaggenwereld-11";
 const BESTANDEN = [
-  "./", "index.html", "css/stijl.css", "fonts/Fredoka.ttf", "manifest.webmanifest",
+  "./", "index.html", "css/stijl.css", "fonts/Fredoka.ttf", "puzzel/banner.js", "manifest.webmanifest",
   "js/data/countries.js", "js/data/countries-en.js", "js/taal.js", "js/data/map.js", "js/projectie.js", "js/opslag.js",
   "js/geluid.js", "js/tekeningen.js", "js/plaatjes.js", "js/kaart.js", "js/app.js", "js/spelling.js", "js/spellen.js",
   "iconen/icoon-180.png", "iconen/icoon-192.png", "iconen/icoon-512.png",

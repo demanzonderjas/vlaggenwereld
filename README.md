@@ -16,7 +16,7 @@ Open daarna op de iPad in Safari `http://<naam-van-de-mac>.local:8080`. De naam 
 
 **Op het beginscherm:** deelknop in Safari, dan *Zet op beginscherm*. Doe dit vóór het eerste spel: het icoon heeft een eigen opslag.
 
-**Online:** het spel staat op https://vlaggenwereld.vercel.app. Na de eerste keer werkt het daar ook zonder internet.
+**Online:** het spel staat op https://vlaggenwereld.puzzel.org (Vercel-project `vlaggenwereld`; *.puzzel.org wijst al naar Vercel, dus een nieuw subdomein werkt zodra het aan een project hangt). Het oude adres vlaggenwereld.vercel.app werkt ook nog, maar heeft een eigen opslag. Na de eerste keer werkt het spel ook zonder internet.
 
 De code staat op https://github.com/demanzonderjas/vlaggenwereld. Elke push naar `main` gaat vanzelf online via Vercel. Zonder GitHub kan het ook met de hand:
 
@@ -47,6 +47,10 @@ Dat zet het spel in `www/` (`tools/maak-www.js`, met `js/capacitor.js` en `js/ap
 - Icoon en opstartscherm: `npm run app:iconen`.
 - Een nieuwe versie naar TestFlight: verhoog `CURRENT_PROJECT_VERSION` (en bij een nieuwe versie `MARKETING_VERSION`) in Xcode, `npm run app:build`, dan `xcodebuild archive` en `-exportArchive` met `method app-store-connect` en `destination upload`.
 - Privacy: `privacy.html` (op de website, voor de stores).
+
+## Puzzel.org-strook
+
+`puzzel/banner.js` is de strook "Een spel van Puzzel.org" met het logo, bedoeld voor alle spellen van Puzzel.org: één bestand zonder bouwstap, met eigen opmaak (shadow DOM). Gebruik `<script src="puzzel/banner.js"></script>` en `<puzzel-banner lang="nl"></puzzel-banner>`. Een tik vraagt eerst een rekensom voor ouders (zet `gate="false"` om dat over te slaan); daarna opent puzzel.org in de juiste taal. Het logo komt uit puzzel-svelte (`static/logo-puzzel.svg`, ook in `puzzel/logo.svg`).
 
 ## Bewaren
 

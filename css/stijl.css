@@ -386,7 +386,6 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 
 /* Taalknoppen en wie het spel maakte */
 .voet.links { justify-content: flex-start; margin-top: 0; }
-.maker { margin-top: 18px; text-align: center; font-size: 0.85rem; color: var(--inkt); opacity: 0.75; }
 .paneel a { color: var(--inkt); font-weight: 700; }
 
 /* ---------- telefoons rechtop: alles van een vraag past op één scherm ---------- */
@@ -484,3 +483,6 @@ body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: e
   /* hoofdsteden-letterpuzzel: de vraag is langer, dus de vlag kleiner */
   .soort-letters.hs .lijst { width: min(46%, 17vh); }
 }
+
+/* De Puzzel.org-strook (puzzel/banner.js) onderaan: boven de heuvels, met wat ruimte */
+puzzel-banner { position: relative; z-index: 1; margin-bottom: 8px; }

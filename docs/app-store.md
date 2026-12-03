@@ -88,8 +88,8 @@ Flag World is made by Puzzel.org.
 
 ## Overig
 
-- Support- en marketing-URL: https://vlaggenwereld.vercel.app
-- Privacybeleid: https://vlaggenwereld.vercel.app/privacy.html
+- Support- en marketing-URL: https://vlaggenwereld.puzzel.org
+- Privacybeleid: https://vlaggenwereld.puzzel.org/privacy.html (Engels: …/privacy.html#en)
 - Copyright: 2026 Puzzel.org
 - Categorie: Onderwijs; tweede: Spellen (Educatief, Trivia)
 - Privacylabel: geen gegevens verzameld
@@ -106,3 +106,5 @@ Ingevuld in App Store Connect: beide talen (teksten, 6 afbeeldingen voor iPhone 
 Fredoka OFL), leeftijd 4+ (Korea vraagt eventueel een RCN), privacybeleid per taal, privacylabel
 "geen gegevens verzameld" (nog publiceren). Gratis, 174 landen zonder het vasteland van China.
 Nog niet ingediend voor beoordeling.
+
+Domein (3 december 2026): alle URL's in App Store Connect wijzen naar vlaggenwereld.puzzel.org. Een per ongeluk toegevoegde Kroatische taal is weer verwijderd; er zijn alleen Nederlands en Engels (V.S.). Privacylabel gepubliceerd; versie 1.0 nog niet ingediend.

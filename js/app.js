@@ -92,7 +92,7 @@
           <div class="dieren">${AVATARS.map((d, i) => `<button type="button" class="avatar ${i ? "" : "gekozen"}" data-dier="${d}" aria-label="${d}">${Teken.dier(d)}</button>`).join("")}</div>
           <button class="knop groen">${T("opReisKnop")} ${ico.verder}</button>
         </form>
-        <p class="maker">${T("door")}</p>
+        <puzzel-banner lang="${T.taal}"></puzzel-banner>
       </div>`);
     op(".speler", (el) => { Opslag.kiesSpeler(el.dataset.id); thuis(); });
     op(".avatar", (el) => {
@@ -147,7 +147,8 @@
         <button class="tegel kleur blauw reis">${Plaatjes.reis()}<span>${T("opReis")}</span><small>${T("opReisUitleg")}</small></button>
       </nav>
       ${Opslag.werktOpslaan() ? "" : `<p class="waarschuwing">${T("geenOpslag")}</p>`}
-      <button class="ouders-knop">${T("voorOuders")}</button>`);
+      <button class="ouders-knop">${T("voorOuders")}</button>
+      <puzzel-banner lang="${T.taal}"></puzzel-banner>`);
     op(".wissel", spelerKiezen);
     op(".reis", reisKiezen);
     op(".spellen", () => Spellen.menu());
