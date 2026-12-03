@@ -286,7 +286,9 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 .keuzes.namen .optie:nth-child(2) { background: #b9e6ff; }
 .keuzes.namen .optie:nth-child(3) { background: #ffcfe0; }
 .keuzes.namen .optie:nth-child(4) { background: #cdf2c4; }
-.keuzes .optie.juist, .keuzes.namen .optie.juist { background: var(--groen); color: #fff; animation: plof 0.4s; }
+.keuzes .optie.juist, .keuzes.namen .optie.juist { background: var(--groen); color: #fff; animation: goed 0.45s ease-out; position: relative; z-index: 1; }
+/* het goede antwoord veert even op, zonder over de andere knoppen te groeien */
+@keyframes goed { 0% { transform: scale(1); } 40% { transform: scale(1.05) rotate(-1deg); } 70% { transform: scale(0.98); } 100% { transform: scale(1); } }
 .keuzes .optie.onjuist { opacity: 0.4; box-shadow: none; transform: translateY(4px); }
 
 .vol .vraag { flex: 1; min-height: 0; margin-top: 0; gap: 10px; }
