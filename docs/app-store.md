@@ -112,9 +112,13 @@ en de video `review/demo.mp4` (vlaggenwereld.puzzel.org/review/demo.mp4, opgenom
 iPad-simulator; Apple vraagt eigenlijk om een opname op een echt toestel).
 Goedgekeurd op 3 december 2026 (Accepted, eligible for distribution); door automatisch uitbrengen
 binnen 24 uur te vinden op https://apps.apple.com/app/vlaggenwereld/id6841472621.
+Versie 1.0.1 (build 12, knop "Vanzelf verder" bij Spelletjes) op 3 december 2026 ingediend,
+met "Wat is er nieuw" in nl en en-US; de review-notities zijn overgenomen van 1.0.
 
 **Google Play:** 1.0 op 3 december 2026 ingediend ter beoordeling (meestal binnen 7 dagen; beheerd
 publiceren staat uit, dus live zodra goedgekeurd). Ontwikkelaar Puzzel.org 6962953875533872303, app 4974814589559079336:
+- Release 1.0.1 (versionCode 2) staat klaar als concept in Productie, nog niet ingediend: indienen
+  terwijl 1.0 nog beoordeeld wordt, start die beoordeling opnieuw. Indienen via Publicatieoverzicht.
 - Productie-release 1.0 (versionCode 1) als AAB, ondertekend met de uploadsleutel buiten de repo
   (`~/keys/vlaggenwereld/`, wachtwoorden in `~/.gradle/gradle.properties`); app-ondertekening door Google.
 - Winkelvermelding nl-NL (standaard) en en-US: teksten hierboven, icoon 512, feature graphic,

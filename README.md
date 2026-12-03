@@ -54,7 +54,7 @@ Dat zet het spel in `www/` (`tools/maak-www.js`, met `js/capacitor.js` en `js/ap
 
 ## Bewaren
 
-Stempels staan in de opslag van de browser op dat apparaat, per speler (in de app ook in de eigen opslag van de app). Er is geen oudergedeelte meer (weggehaald op 3 december 2026): geluid staat aan, "vanzelf verder" uit. Een ander adres (andere naam of poort) begint met een lege opslag.
+Stempels staan in de opslag van de browser op dat apparaat, per speler (in de app ook in de eigen opslag van de app). Er is geen oudergedeelte meer (weggehaald op 3 december 2026): geluid staat aan. "Vanzelf verder" is een knop bij Spelletjes (standaard uit). Een ander adres (andere naam of poort) begint met een lege opslag.
 
 ## Bestanden
 
