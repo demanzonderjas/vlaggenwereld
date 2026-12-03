@@ -1,4 +1,5 @@
-Screen recording (iPad, latest iPadOS, build 11 from TestFlight, starting at app launch): VIDEO_LINK
+Screen recording (1:48, starting at app launch, typical flow: first-launch setup, a trip with quiz, two games, world map, passport, language switch, parental gate): https://vlaggenwereld.puzzel.org/review/demo.mp4
+Recorded in the iPad Air 11-inch (M4) simulator on iPadOS 27.2, running a Release build of the same code as the submitted build 1.0 (11). Idle moments are shortened.
 
 1. Purpose and audience
 Flag World (Vlaggenwereld) is a free educational game that teaches children, roughly 5 to 10, the flags, locations and capitals of 195 countries of the world. Parents and teachers use it too. Children learn through short, cheerful rounds instead of lists: they "travel" country by country with the guide Pip, see the flag, where the country lies on the map, its capital and a fun fact about an animal and a food, and earn stamps in a passport. There are no ads, no in-app purchases, no accounts and no data collection.
