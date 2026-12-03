@@ -100,12 +100,21 @@ Flag World is made by Puzzel.org.
 
 ## Stand (3 december 2026)
 
-Ingevuld in App Store Connect: beide talen (teksten, 6 afbeeldingen voor iPhone "medium display"
-1206 × 2622 en voor iPad 13" 2064 × 2752), build 5, notities en contact voor de beoordeling
-(telefoon zoals bij Toverzee), automatisch uitbrengen na goedkeuring, categorie Onderwijs + Spellen
-(Trivia), inhoudsrechten (materiaal van derden met rechten: flag-icons MIT, Natural Earth/world-atlas,
-Fredoka OFL), leeftijd 4+ (Korea vraagt eventueel een RCN), privacybeleid per taal, privacylabel
-"geen gegevens verzameld" (nog publiceren). Gratis, 174 landen zonder het vasteland van China.
-Nog niet ingediend voor beoordeling.
+**App Store:** versie 1.0 (build 11, met het nieuwe icoon) ingediend en "Wachten op beoordeling".
+Beide talen (nl + en-US) met 6 afbeeldingen voor iPhone 1206 × 2622 en iPad 13" 2064 × 2752,
+categorie Onderwijs + Spellen (Trivia), leeftijd 4+ (Korea vraagt eventueel een RCN), privacylabel
+"geen gegevens verzameld", gratis, 174 landen zonder het vasteland van China, automatisch uitbrengen
+na goedkeuring. De afbeeldingen tonen nog niet de Puzzel.org-balk onderaan.
 
-Domein (3 december 2026): alle URL's in App Store Connect wijzen naar vlaggenwereld.puzzel.org. Een per ongeluk toegevoegde Kroatische taal is weer verwijderd; er zijn alleen Nederlands en Engels (V.S.). Privacylabel gepubliceerd; versie 1.0 nog niet ingediend.
+**Google Play** (ontwikkelaar Puzzel.org 6962953875533872303, app 4974814589559079336):
+- Productie-release 1.0 (versionCode 1) als AAB, ondertekend met de uploadsleutel buiten de repo
+  (`~/keys/vlaggenwereld/`, wachtwoorden in `~/.gradle/gradle.properties`); app-ondertekening door Google.
+- Winkelvermelding nl-NL (standaard) en en-US: teksten hierboven, icoon 512, feature graphic,
+  6 telefoon- (1080 × 1920) en 6 tabletafbeeldingen (2560 × 1440), alles in `art/app-store/`
+  (maken met `TOESTEL=android|tablet node tools/maak-schermafbeeldingen.mjs <playwright-core>`).
+- Categorie Onderwijs, gratis, 177 landen zonder China.
+- App-content: contentclassificatie (IARC), doelgroep 6–12 en ouder (kinderen), geen reclame,
+  gegevensveiligheid "niets verzameld", Teacher Approved aangemeld, geen AI-label op afbeeldingen.
+- Uploadtips voor de Play Console: afbeeldingen één voor één uploaden (snel achter elkaar valt er
+  een weg), en voor de goede volgorde in de bibliotheek op volgorde aanvinken en dan "Bijvoegen bij
+  vermelding". Vertalingen nemen afbeeldingen van de standaardtaal over tot je ze vervangt.
