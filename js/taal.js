@@ -45,6 +45,7 @@
       terug: "Terug",
       sluiten: "Sluiten",
       verder: "Verder",
+      vanzelfVerder: "Vanzelf verder",
       vanDe: (a, b) => `${a} van de ${b}`,
       van: (a, b) => `${a} van ${b}`,
       // speler kiezen
@@ -170,6 +171,7 @@
       terug: "Back",
       sluiten: "Close",
       verder: "Next",
+      vanzelfVerder: "Auto next",
       vanDe: (a, b) => `${a} of ${b}`,
       van: (a, b) => `${a} of ${b}`,
       welkom: "Hi! I'm Pip. Who's coming on a trip with me?",

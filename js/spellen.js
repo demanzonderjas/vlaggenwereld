@@ -384,15 +384,24 @@
   /* ---------- menu's ---------- */
   function menu() {
     const spellenNu = spellenVan(hsModus);
+    const vanzelf = Opslag.instellingen().vanzelfVerder;
     scherm(`${balk(T("spelletjes"))}
-      <div class="modus" role="group" aria-label="${T("watOefenen")}">
-        <button class="pil modusknop ${hsModus ? "" : "actief"}" data-hs="">${ico.stempel} ${T("modusVlag")}</button>
-        <button class="pil modusknop ${hsModus ? "actief" : ""}" data-hs="1">${ico.ster} ${T("modusHs")}</button>
+      <div class="modus">
+        <div class="modusgroep" role="group" aria-label="${T("watOefenen")}">
+          <button class="pil modusknop ${hsModus ? "" : "actief"}" data-hs="">${ico.stempel} ${T("modusVlag")}</button>
+          <button class="pil modusknop ${hsModus ? "actief" : ""}" data-hs="1">${ico.ster} ${T("modusHs")}</button>
+        </div>
+        <button class="pil modusknop vanzelf ${vanzelf ? "actief" : ""}" aria-pressed="${vanzelf}">${ico.verder} ${T("vanzelfVerder")}</button>
       </div>
       <nav class="menu spelmenu">${spellenNu.map((s) => `
       <button class="tegel kleur spel" data-id="${s.id}" style="--kleur:${s.kleur}">${Plaatjes.spel(s.id)}<span>${s.naam}</span><small>${s.uitleg}</small></button>`).join("")}</nav>`);
     op(".terug", window.App.thuis);
-    op(".modusknop", (el) => {
+    op(".vanzelf", () => {
+      Geluid.tik();
+      Opslag.zetInstelling("vanzelfVerder", !vanzelf);
+      menu();
+    });
+    op(".modusgroep .modusknop", (el) => {
       if (!!el.dataset.hs === hsModus) return;
       Geluid.tik();
       zetModus(!!el.dataset.hs);
