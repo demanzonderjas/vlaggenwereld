@@ -14,8 +14,10 @@ const ADRES = "http://localhost:8765/";
 
 const TOESTELLEN = {
   iphone: { breed: 402, hoog: 874, schaal: 3 }, // 1206 x 2622: App Store Connect wil "medium display", de grotere iPhones gebruiken die ook
-  ipad: { breed: 1032, hoog: 1376, schaal: 2 } // 2064 x 2752
+  ipad: { breed: 1032, hoog: 1376, schaal: 2 }, // 2064 x 2752
+  android: { breed: 360, hoog: 640, schaal: 3 } // 1080 x 1920: Google Play wil hoogstens 2:1
 };
+const ALLEEN = process.env.TOESTEL; // bijv. TOESTEL=android om alleen die te maken
 
 const KOPPEN = {
   nl: ["Leer alle vlaggen van de wereld", "Weetjes over dieren en eten", "Zes vrolijke spelletjes",
@@ -62,6 +64,7 @@ const SCHERMEN = [
 const browser = await webkit.launch();
 for (const taal of ["nl", "en"]) {
   for (const [naam, t] of Object.entries(TOESTELLEN)) {
+    if (ALLEEN && naam !== ALLEEN) continue;
     const ctx = await browser.newContext({ viewport: { width: t.breed, height: t.hoog }, deviceScaleFactor: t.schaal, hasTouch: true, isMobile: naam === "iphone" });
     const p = await ctx.newPage();
     await p.goto(ADRES);
@@ -91,9 +94,9 @@ for (const taal of ["nl", "en"]) {
         html, body { margin: 0; width: ${t.breed}px; height: ${t.hoog}px; overflow: hidden; }
         body { background: radial-gradient(rgb(255 255 255 / 0.35) 2.5px, transparent 3.5px) 0 0 / 26px 26px, linear-gradient(#7fc8ff, #b9e6ff);
           font-family: Fredoka, sans-serif; color: #3a2d63; display: flex; flex-direction: column; align-items: center; }
-        h1 { margin: ${naam === "iphone" ? 64 : 70}px 30px 0; font-size: ${naam === "iphone" ? 40 : 58}px; line-height: 1.12; font-weight: 700; text-align: center; max-width: ${naam === "iphone" ? 380 : 820}px;
+        h1 { margin: ${naam === "ipad" ? 70 : naam === "android" ? 44 : 64}px 30px 0; font-size: ${naam === "ipad" ? 58 : naam === "android" ? 34 : 40}px; line-height: 1.12; font-weight: 700; text-align: center; max-width: ${naam === "ipad" ? 820 : 340}px;
           min-height: 2.24em; display: flex; align-items: center; justify-content: center; }
-        .kader { margin-top: ${naam === "iphone" ? 34 : 44}px; width: ${naam === "iphone" ? 86 : 84}%; border: 7px solid #3a2d63; border-radius: ${naam === "iphone" ? 46 : 38}px; overflow: hidden; box-shadow: 0 14px 0 rgb(58 45 99 / 0.25); background: #fff; }
+        .kader { margin-top: ${naam === "ipad" ? 44 : naam === "android" ? 26 : 34}px; width: ${naam === "ipad" ? 84 : naam === "android" ? 80 : 86}%; border: 7px solid #3a2d63; border-radius: ${naam === "ipad" ? 38 : naam === "android" ? 28 : 46}px; overflow: hidden; box-shadow: 0 14px 0 rgb(58 45 99 / 0.25); background: #fff; }
         img { display: block; width: 100%; }
       </style></head><body><h1>${KOPPEN[taal][i]}</h1><div class="kader"><img src="data:image/png;base64,${ruw.toString("base64")}"></div></body></html>`);
       await opmaak.evaluate(() => document.fonts.ready);
@@ -104,5 +107,27 @@ for (const taal of ["nl", "en"]) {
     await ctx.close();
     console.log(taal, naam, "klaar");
   }
+}
+// Google Play: de "feature graphic" (1024 x 500) per taal
+const ONDER = { nl: "Leer alle vlaggen en hoofdsteden van de wereld", en: "Learn every flag and capital in the world" };
+const TITEL = { nl: "Vlaggenwereld", en: "Flag World" };
+const icoon = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "../assets/icon-only.png")).toString("base64");
+for (const taal of ["nl", "en"]) {
+  if (ALLEEN && ALLEEN !== "android") break;
+  const ctx = await browser.newContext({ viewport: { width: 1024, height: 500 }, deviceScaleFactor: 1 });
+  const p = await ctx.newPage();
+  await p.setContent(`<!doctype html><html><head><style>
+    @font-face { font-family: Fredoka; src: url("${ADRES}fonts/Fredoka.ttf"); font-weight: 300 700; }
+    html, body { margin: 0; width: 1024px; height: 500px; overflow: hidden; }
+    body { background: radial-gradient(rgb(255 255 255 / 0.35) 2.5px, transparent 3.5px) 0 0 / 26px 26px, linear-gradient(#8cd0ff, #cdeeff);
+      font-family: Fredoka, sans-serif; color: #3a2d63; display: flex; align-items: center; gap: 48px; padding: 0 70px; box-sizing: border-box; }
+    img { width: 300px; height: 300px; border-radius: 66px; border: 7px solid #3a2d63; box-shadow: 0 12px 0 rgb(58 45 99 / 0.25); flex: none; }
+    h1 { margin: 0; font-size: 84px; font-weight: 700; line-height: 1; }
+    p { margin: 18px 0 0; font-size: 34px; font-weight: 600; line-height: 1.2; max-width: 520px; }
+  </style></head><body><img src="data:image/png;base64,${icoon}"><div><h1>${TITEL[taal]}</h1><p>${ONDER[taal]}</p></div></body></html>`);
+  await p.evaluate(() => document.fonts.ready);
+  await wacht(200);
+  fs.writeFileSync(path.join(UIT, taal, "play-feature.png"), await p.screenshot());
+  await ctx.close();
 }
 await browser.close();
