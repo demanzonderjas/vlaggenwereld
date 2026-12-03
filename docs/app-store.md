@@ -105,6 +105,11 @@ Beide talen (nl + en-US) met 6 afbeeldingen voor iPhone 1206 × 2622 en iPad 13"
 categorie Onderwijs + Spellen (Trivia), leeftijd 4+ (Korea vraagt eventueel een RCN), privacylabel
 "geen gegevens verzameld", gratis, 174 landen zonder het vasteland van China, automatisch uitbrengen
 na goedkeuring. De afbeeldingen tonen nog niet de Puzzel.org-balk onderaan.
+Op 3 december afgewezen met richtlijn 2.1 (Information Needed): Apple wilde een schermopname vanaf
+het opstarten plus uitleg over doel, gebruik, externe diensten, regio's en materiaal van derden.
+Dezelfde avond opnieuw ingediend met de notities uit `docs/app-review-notes.md` in het Notes-veld
+en de video `review/demo.mp4` (vlaggenwereld.puzzel.org/review/demo.mp4, opgenomen in de
+iPad-simulator; Apple vraagt eigenlijk om een opname op een echt toestel).
 
 **Google Play:** 1.0 op 3 december 2026 ingediend ter beoordeling (meestal binnen 7 dagen; beheerd
 publiceren staat uit, dus live zodra goedgekeurd). Ontwikkelaar Puzzel.org 6962953875533872303, app 4974814589559079336:
