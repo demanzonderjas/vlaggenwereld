@@ -22,7 +22,7 @@
       // Spelers weg maar wel in de eigen opslag: iOS heeft opgeruimd. Alles terugzetten, ook de taal.
       if (lees(SLEUTELS[0]) === null && bewaard[SLEUTELS[0]] !== null) {
         for (const k of SLEUTELS) if (bewaard[k] !== null) localStorage.setItem(k, bewaard[k]);
-        location.reload();
+        location.replace(location.pathname); // geen reload(): dan vergeet iOS de veilige rand bovenin
         return;
       }
       for (const k of SLEUTELS) {

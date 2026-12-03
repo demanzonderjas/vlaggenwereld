@@ -1,4 +1,8 @@
 /* Vrolijk prentenboek: inktlijnen, scheve "met de hand getekende" hoeken en dikke knoppen. */
+
+/* Fredoka (SIL Open Font License, fonts/OFL.txt): rond en speels, op elk apparaat hetzelfde */
+@font-face { font-family: "Fredoka"; src: url("../fonts/Fredoka.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+
 :root {
   --inkt: #3a2d63;
   --zacht: #6d6293;
@@ -9,7 +13,7 @@
   --zee: #a9dcff;
   --hoek: 28px 22px 30px 20px / 22px 30px 20px 28px;
   --hoek2: 20px 28px 18px 30px / 30px 20px 28px 18px;
-  --kop: "Chalkboard SE", "Chalkboard", "Comic Neue", "Comic Sans MS", ui-rounded, system-ui, sans-serif;
+  --kop: "Fredoka", ui-rounded, system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -17,7 +21,7 @@
 html { -webkit-text-size-adjust: 100%; background: #c4ecff; }
 
 body {
-  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  font-family: var(--kop);
   color: var(--inkt);
   min-height: 100vh;
   min-height: 100dvh;
@@ -58,7 +62,7 @@ h1, h2, h3, .knop, .tegel, .optie, .blokje, .vakje, .pil, .ballon { font-family:
 h1 { font-size: clamp(1.45rem, 4.2vw, 2.4rem); line-height: 1.15; }
 h2 { font-size: clamp(1.2rem, 3.2vw, 1.7rem); line-height: 1.25; }
 h3 { font-size: 1rem; color: var(--zacht); }
-.titel { color: #fff; font-size: clamp(1.8rem, 5.6vw, 3.2rem); text-shadow: -2px -2px 0 var(--inkt), 2px -2px 0 var(--inkt), -2px 2px 0 var(--inkt), 2px 2px 0 var(--inkt), 0 6px 0 var(--inkt); }
+.titel { color: var(--inkt); font-size: clamp(1.8rem, 5.6vw, 3.2rem); font-weight: 700; letter-spacing: 0.01em; }
 .zacht { color: var(--zacht); font-size: 0.95rem; }
 .midden { text-align: center; margin: 12px 0; }
 
@@ -131,10 +135,10 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
   font-size: 1.55rem; font-weight: 700; text-align: center; overflow: hidden;
 }
 .tegel:nth-child(even) { border-radius: var(--hoek2); }
-.tegel small { font-family: ui-rounded, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; }
+.tegel small { font-size: 0.95rem; font-weight: 500; }
 .tegel .plaatje { width: min(100%, 210px); height: 150px; }
 .tegel.kleur { background: var(--kleur); color: #fff; }
-.tegel.kleur > span { text-shadow: 0 3px 0 var(--inkt), 2px 0 0 var(--inkt), -2px 0 0 var(--inkt), 0 -2px 0 var(--inkt); font-size: 1.75rem; }
+.tegel.kleur > span { font-size: 1.75rem; font-weight: 700; }
 .tegel.kleur small { background: rgb(255 255 255 / 0.92); color: var(--inkt); border-radius: 99px; padding: 2px 14px; margin-top: 6px; }
 .tegel.blauw { --kleur: #2f9bf0; }
 .tegel.paars { --kleur: #8b5cf6; }
@@ -155,7 +159,7 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 .tegel.deel.eigen .vorm .ico { width: 96px; height: 96px; transform: rotate(-8deg); }
 .tegel.deel.eigen .vorm .ico path { fill: #fff3a8; }
 .tegel.deel > .teken { position: absolute; top: 8px; right: 8px; width: 62px; height: 62px; transform: rotate(8deg); }
-.tegel.deel > span { text-shadow: 0 3px 0 var(--inkt), 2px 0 0 var(--inkt), -2px 0 0 var(--inkt), 0 -2px 0 var(--inkt); }
+.tegel.deel > span { font-weight: 700; }
 .tegel.deel small { background: rgb(255 255 255 / 0.92); color: var(--inkt); border-radius: 99px; padding: 2px 14px; margin: 4px 0; }
 .tegel.deel .meter { max-width: 170px; height: 14px; flex: none; }
 
@@ -204,7 +208,7 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 2px 2px 8px; flex: none; }
 .tab { --kleur: var(--inkt); border-bottom-width: 7px; border-bottom-color: var(--kleur); }
 .tab .teken { width: 32px; height: 32px; }
-.tab.actief { background: var(--kleur); color: #fff; border-color: var(--inkt); text-shadow: 0 2px 0 var(--inkt); }
+.tab.actief { background: var(--kleur); color: #fff; border-color: var(--inkt); }
 .bladzijde { margin-top: 10px; background: #f1e4c6; border: 3px solid var(--inkt); border-radius: 26px; box-shadow: 0 0 0 9px var(--kleur), 0 0 0 12px var(--inkt); padding: 6px 16px 22px; margin-inline: 8px; }
 .boekje { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 18px; }
 /* postzegel: de stippelrand maakt de kartels */
@@ -244,7 +248,7 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 .pin circle { fill: var(--rood); stroke: var(--inkt); stroke-width: 3px; vector-effect: non-scaling-stroke; }
 .wereld.vast .pin circle { fill: rgb(255 71 87 / 0.22); stroke: #ff4757; animation: klop 1.6s ease-in-out infinite; }
 @keyframes klop { 50% { stroke-width: 7px; } }
-.pin text { fill: #fff; font-weight: 900; text-anchor: middle; pointer-events: none; font-family: var(--kop); }
+.pin text { fill: #fff; font-weight: 700; text-anchor: middle; pointer-events: none; font-family: var(--kop); }
 .pin.juist circle { fill: var(--groen); }
 .pin.onjuist circle { fill: #a9a3c0; }
 .zoomknoppen { position: absolute; right: 12px; bottom: 16px; display: flex; flex-direction: column; gap: 12px; z-index: 2; }
@@ -473,4 +477,10 @@ body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: e
   .soort-vlag.hs { gap: 12px; margin-top: 6px; }
   .soort-vlag.hs .lijst { width: min(300px, 28vh); }
   .soort-vlag.hs .optie { min-height: 66px; padding: 8px; }
+}
+/* Typspel op telefoons: kleinere vlag, zodat "Help mij" boven het toetsenbord blijft */
+@media (max-width: 560px) {
+  .soort-typen .lijst { width: min(52%, 20vh); }
+  /* hoofdsteden-letterpuzzel: de vraag is langer, dus de vlag kleiner */
+  .soort-letters.hs .lijst { width: min(46%, 17vh); }
 }

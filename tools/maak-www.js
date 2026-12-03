@@ -8,7 +8,7 @@ const www = path.join(wortel, "www");
 fs.rmSync(www, { recursive: true, force: true });
 fs.mkdirSync(www);
 
-for (const deel of ["css", "js", "vlaggen", "iconen"]) {
+for (const deel of ["css", "js", "fonts", "vlaggen", "iconen"]) {
   fs.cpSync(path.join(wortel, deel), path.join(www, deel), { recursive: true });
 }
 fs.copyFileSync(

@@ -30,6 +30,10 @@
     return n === null ? "" : n >= 3 ? "goud" : "gehad";
   };
 
+  // Opnieuw laden (bijv. na taal wisselen). Een nieuwe navigatie in plaats van location.reload():
+  // na een reload vergeet de iOS-app de veilige rand bovenin (de klok staat dan over de balk).
+  const herlaad = () => location.replace(location.pathname);
+
   let wachters = [];
   const straks = (fn, ms) => wachters.push(setTimeout(fn, ms));
 
@@ -397,7 +401,7 @@
     op(".taalknop", (el) => {
       if (el.dataset.taal === T.taal) return;
       T.zet(el.dataset.taal);
-      location.reload();
+      herlaad();
     });
     op(".schakel", (el) => { Opslag.zetInstelling(el.dataset.naam, !inst[el.dataset.naam]); ouders(); });
     const veld = app.querySelector("#code");
