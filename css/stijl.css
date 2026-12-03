@@ -170,7 +170,6 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 .tegel.deel small { background: rgb(255 255 255 / 0.92); color: var(--inkt); border-radius: 99px; padding: 2px 14px; margin: 4px 0; }
 .tegel.deel .meter { max-width: 170px; height: 14px; flex: none; }
 
-.ouders-knop { display: block; margin: 22px auto 0; color: var(--inkt); text-decoration: underline; min-height: 44px; padding: 0 12px; background: rgb(255 250 240 / 0.85); border-radius: 99px; }
 .waarschuwing, .melding { background: #fff0c2; border-radius: 14px; padding: 10px 16px; margin-top: 12px; }
 .paneel { max-width: 640px; margin: 0 auto; background: var(--papier); border: 3px solid var(--inkt); border-radius: var(--hoek); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
 .paneel textarea { width: 100%; font-size: 0.85rem; }
@@ -493,9 +492,12 @@ body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: v
 
 /* De Puzzel.org-balk (puzzel/banner.js, vorm="balk") onderaan het welkomst- en beginscherm: over de hele
    breedte, tegen de onderkant van het scherm (of na de inhoud als die langer is), in de lucht-kleur van de
-   strook bovenin. "Voor ouders" staat er rechts in. */
+   strook bovenin. Rechts staat de taalkeuze. */
 #app.met-balk { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 #app.met-balk > puzzel-banner { position: relative; z-index: 2; margin-top: auto; width: 100vw; margin-left: calc(50% - 50vw);
   margin-bottom: calc(-24px - var(--vo)); padding-bottom: var(--vo); --puzzel-banner-achtergrond: #9fdcff; background: #9fdcff; }
 #app.met-balk > :nth-last-child(2) { margin-bottom: 24px; }
-puzzel-banner .ouders-knop { margin: 0; min-height: 40px; background: rgb(255 255 255 / 0.7); }
+/* NL | EN rechts in de balk */
+.taalkeuze { display: flex; gap: 4px; padding: 3px; border-radius: 99px; background: rgb(255 255 255 / 0.6); }
+.taalknop { min-width: 46px; min-height: 38px; padding: 0 12px; border-radius: 99px; font-family: var(--kop); font-weight: 700; font-size: 0.95rem; color: var(--inkt); }
+.taalknop.actief { background: #fff; box-shadow: 0 2px 0 rgb(58 45 99 / 0.2); }

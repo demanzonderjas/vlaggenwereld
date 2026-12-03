@@ -35,7 +35,7 @@
     cf: ["Centraal-Afrika"],
     nr: ["Nauru"]
   };
-  const OOK = window.T?.ook || OOK_NL;
+  const ook = () => window.T?.ook || OOK_NL;
 
   // Maakt van een naam een "klankvorm"
   function klank(tekst) {
@@ -90,10 +90,13 @@
 
   // Een vergelijker voor een rij namen per land: de landen zelf, of hun hoofdsteden
   function maak(namenVan, hoofdnaam) {
-    const vormen = new Map(LANDEN.map((l) => [l.code, namenVan(l).map(klank).filter(Boolean)]));
+    // Per taal één keer opbouwen (de namen veranderen als je van taal wisselt)
+    const lijsten = {};
+    const vormenNu = () => (lijsten[window.T?.taal || "nl"] ||= new Map(LANDEN.map((l) => [l.code, namenVan(l).map(klank).filter(Boolean)])));
 
     // Uitkomst: { goed, precies, ander } — ander = het land dat ze bedoelde, als het een ander land is
     return function vergelijk(invoer, code) {
+      const vormen = vormenNu();
       const typ = klank(invoer);
       const naam = hoofdnaam(LANDEN.find((l) => l.code === code));
       const precies = invoer.trim().toLowerCase() === naam.toLowerCase();
@@ -121,7 +124,7 @@
     };
   }
 
-  const vergelijk = maak((l) => [l.naam, ...(OOK[l.code] || [])], (l) => l.naam);
+  const vergelijk = maak((l) => [l.naam, ...(ook()[l.code] || [])], (l) => l.naam);
   const vergelijkHoofdstad = maak(hoofdstadNamen, (l) => l.hoofdstad);
 
   window.Spelling = { vergelijk, vergelijkHoofdstad, klank, afstand };

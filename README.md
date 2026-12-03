@@ -28,7 +28,7 @@ vercel deploy --prod
 
 ## Talen
 
-Alle teksten van het spel staan in `js/taal.js`, de Engelse landen, hoofdsteden en weetjes in `js/data/countries-en.js`. Het spel volgt de taal van het apparaat (wie al speelde houdt Nederlands); onder *Voor ouders* kun je wisselen. Een nieuwe tekst: zet hem in beide talen in `js/taal.js`.
+Alle teksten van het spel staan in `js/taal.js`, de Engelse landen, hoofdsteden en weetjes in `js/data/countries-en.js`. Het spel volgt de taal van het apparaat (wie al speelde houdt Nederlands); met NL | EN onderaan het welkomst- en beginscherm wissel je meteen, zonder herladen (`T.wissel` in `js/taal.js`). Een nieuwe tekst: zet hem in beide talen in `js/taal.js`.
 
 ## De apps (iOS en Android)
 
@@ -50,11 +50,11 @@ Dat zet het spel in `www/` (`tools/maak-www.js`, met `js/capacitor.js` en `js/ap
 
 ## Puzzel.org-strook
 
-`puzzel/banner.js` is de strook "Een spel van Puzzel.org" met het logo, bedoeld voor alle spellen van Puzzel.org: één bestand zonder bouwstap, met eigen opmaak (shadow DOM). Gebruik `<script src="puzzel/banner.js"></script>` en `<puzzel-banner lang="nl"></puzzel-banner>`. Met `vorm="balk"` wordt het een smalle voettekst over de hele breedte; wat je erin zet (zoals de knop "Voor ouders") komt rechts, en `--puzzel-banner-achtergrond` zet de kleur. Vlaggenwereld gebruikt de balk onderaan het welkomst- en beginscherm (`#app.met-balk` in `css/stijl.css`). Een tik vraagt eerst een rekensom voor ouders (zet `gate="false"` om dat over te slaan); daarna opent puzzel.org in de juiste taal. Het logo komt uit puzzel-svelte (`static/logo-puzzel.svg`, ook in `puzzel/logo.svg`).
+`puzzel/banner.js` is de strook "Een spel van Puzzel.org" met het logo, bedoeld voor alle spellen van Puzzel.org: één bestand zonder bouwstap, met eigen opmaak (shadow DOM). Gebruik `<script src="puzzel/banner.js"></script>` en `<puzzel-banner lang="nl"></puzzel-banner>`. Met `vorm="balk"` wordt het een smalle voettekst over de hele breedte; wat je erin zet (in Vlaggenwereld de taalkeuze NL | EN) komt rechts, en `--puzzel-banner-achtergrond` zet de kleur. Vlaggenwereld gebruikt de balk onderaan het welkomst- en beginscherm (`#app.met-balk` in `css/stijl.css`). Een tik vraagt eerst een rekensom voor ouders (zet `gate="false"` om dat over te slaan); daarna opent puzzel.org in de juiste taal. Het logo komt uit puzzel-svelte (`static/logo-puzzel.svg`, ook in `puzzel/logo.svg`).
 
 ## Bewaren
 
-Stempels staan in de opslag van de browser op dat apparaat, per speler. Via *Voor ouders* onderaan het beginscherm maak je een reservekopie of zet je die terug. Een ander adres (andere naam of poort) begint met een lege opslag.
+Stempels staan in de opslag van de browser op dat apparaat, per speler (in de app ook in de eigen opslag van de app). Er is geen oudergedeelte meer (weggehaald op 3 december 2026): geluid staat aan, "vanzelf verder" uit. Een ander adres (andere naam of poort) begint met een lege opslag.
 
 ## Bestanden
 

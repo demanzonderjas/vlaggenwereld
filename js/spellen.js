@@ -11,8 +11,7 @@
     const [naam, uitleg] = T(hs ? "spellenHs" : "spellen")[id];
     return { id, kleur, naam, uitleg, hs };
   });
-  const JUICH = T("juich");
-  const HOOFD = T.taal === "nl" ? "nl" : "en";
+  const hoofd = () => (T.taal === "nl" ? "nl" : "en"); // voor hoofdletters (ij → IJ)
   const MAX_LETTERS = 12;
   const WERELD = "#5468ff";
 
@@ -102,7 +101,7 @@
         onder.innerHTML = `
           <div class="raak">
             ${pip("juich")}
-            <div class="tekst"><strong>${kies(JUICH)} ${hs ? T("hsDitIs", land.hoofdstad, T.land(land)) : T("ditIs", T.land(land))}</strong>
+            <div class="tekst"><strong>${kies(T("juich"))} ${hs ? T("hsDitIs", land.hoofdstad, T.land(land)) : T("ditIs", T.land(land))}</strong>
               ${uitleg ? `<p class="spelling">${uitleg}</p>` : ""}
               <p>${dier ? land.dierWeetje : land.etenWeetje}</p></div>
             ${dier ? Teken.dier(land.dier) : Teken.eten(land.eten)}
@@ -222,19 +221,19 @@
   function spellen(vak, land, hs, isAf, raak, mis) {
     const woord = woordVan(land, hs);
     const nodig = letters(woord);
-    const gelijk = (a, b) => a.toLocaleUpperCase(HOOFD) === b.toLocaleUpperCase(HOOFD);
+    const gelijk = (a, b) => a.toLocaleUpperCase(hoofd()) === b.toLocaleUpperCase(hoofd());
     let plek = 0;
     vak.innerHTML = `
       ${pipVraagt(hs ? T("hsVan", T.land(land)) : T("hoeHeet"))}
       <div class="lijst">${vlag(land.code, "reus wapper")}</div>
       <div class="woord">${woord.split(" ").map((stuk) => `<span class="stukje">${[...stuk]
         .map((c) => (/\p{L}/u.test(c) ? `<span class="vakje"></span>` : `<span class="teken-los">${c}</span>`)).join("")}</span>`).join("")}</div>
-      <div class="blokken">${schud(nodig).map((c) => `<button class="blokje">${c.toLocaleUpperCase(HOOFD)}</button>`).join("")}</div>
+      <div class="blokken">${schud(nodig).map((c) => `<button class="blokje">${c.toLocaleUpperCase(hoofd())}</button>`).join("")}</div>
       <button class="pil hint">${ico.hulp} ${T("helpMij")}</button>`;
     const vakjes = vak.querySelectorAll(".vakje");
 
     function zet(blokje) {
-      vakjes[plek].textContent = nodig[plek].toLocaleUpperCase(HOOFD);
+      vakjes[plek].textContent = nodig[plek].toLocaleUpperCase(hoofd());
       vakjes[plek].classList.add("vol-letter");
       blokje.disabled = true;
       plek++;

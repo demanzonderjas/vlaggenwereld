@@ -94,8 +94,9 @@ Flag World is made by Puzzel.org.
 - Categorie: Onderwijs; tweede: Spellen (Educatief, Trivia)
 - Privacylabel: geen gegevens verzameld
 - Leeftijd: 4+ (alle vragen "nee")
-- Notities voor de beoordeling: geen inlog nodig; voortgang staat alleen op het apparaat; "Voor ouders"
-  zit achter een rekensom (ouderslot), daarachter staat de enige link naar buiten (puzzel.org).
+- Notities voor de beoordeling: geen inlog nodig; voortgang staat alleen op het apparaat; taalkeuze NL | EN
+  onderaan het beginscherm; de enige link naar buiten (puzzel.org, in de Puzzel.org-balk) opent pas na een
+  rekensom (ouderslot).
 
 ## Stand (3 december 2026)
 

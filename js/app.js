@@ -1,4 +1,4 @@
-/* Schermen: speler kiezen, thuis, op reis, paspoort, wereldkaart, ouders. */
+/* Schermen: speler kiezen, thuis, op reis, paspoort, wereldkaart. */
 (function () {
   const { LANDEN, WERELDDELEN } = window.VLAG_DATA;
   const { pip, ico } = window.Plaatjes;
@@ -6,7 +6,7 @@
   const deelVan = new Map(WERELDDELEN.map((d) => [d.id, d]));
   const app = document.getElementById("app");
 
-  const RANGEN = [0, 10, 25, 50, 100, 150, 195].map((n, i) => [n, T("rangen")[i]]);
+  const rangen = () => [0, 10, 25, 50, 100, 150, 195].map((n, i) => [n, T("rangen")[i]]);
   // In de app (Capacitor) en niet in de browser
   const IN_APP = !!window.Capacitor?.isNativePlatform?.();
   const AVATARS = ["vos", "panda", "eenhoorn", "tijger", "kikker", "octopus", "uil", "dolfijn", "vlinder", "koala", "leeuw", "pinguin"];
@@ -30,9 +30,20 @@
     return n === null ? "" : n >= 3 ? "goud" : "gehad";
   };
 
-  // Opnieuw laden (bijv. na taal wisselen). Een nieuwe navigatie in plaats van location.reload():
-  // na een reload vergeet de iOS-app de veilige rand bovenin (de klok staat dan over de balk).
-  const herlaad = () => location.replace(location.pathname);
+  // NL | EN in de voettekst; wisselen laadt opnieuw, zodat landen en weetjes in de nieuwe taal staan
+  const taalkeuze = () => `<div class="taalkeuze" role="group" aria-label="${T("taal")}">${[["nl", "NL"], ["en", "EN"]]
+    .map(([code, kort]) => `<button class="taalknop ${T.taal === code ? "actief" : ""}" data-taal="${code}" lang="${code}"
+      aria-pressed="${T.taal === code}" aria-label="${code === "nl" ? "Nederlands" : "English"}">${kort}</button>`).join("")}</div>`;
+  const voet = () => `<puzzel-banner vorm="balk" lang="${T.taal}">${taalkeuze()}</puzzel-banner>`;
+  function opTaal() {
+    op(".taalknop", (el) => {
+      if (el.dataset.taal === T.taal) return;
+      T.wissel(el.dataset.taal);
+      Geluid.tik();
+      if (Opslag.speler()) thuis();
+      else spelerKiezen();
+    });
+  }
 
   let wachters = [];
   const straks = (fn, ms) => wachters.push(setTimeout(fn, ms));
@@ -93,7 +104,8 @@
           <button class="knop groen">${T("opReisKnop")} ${ico.verder}</button>
         </form>
       </div>
-      <puzzel-banner vorm="balk" lang="${T.taal}"></puzzel-banner>`, "met-balk");
+      ${voet()}`, "met-balk");
+    opTaal();
     op(".speler", (el) => { Opslag.kiesSpeler(el.dataset.id); thuis(); });
     op(".avatar", (el) => {
       dier = el.dataset.dier;
@@ -113,6 +125,7 @@
   /* ---------- thuis ---------- */
   function rang(n) {
     let i = 0;
+    const RANGEN = rangen();
     while (i + 1 < RANGEN.length && n >= RANGEN[i + 1][0]) i++;
     return { trap: i, nu: RANGEN[i], volgende: RANGEN[i + 1] };
   }
@@ -147,13 +160,13 @@
         <button class="tegel kleur blauw reis">${Plaatjes.reis()}<span>${T("opReis")}</span><small>${T("opReisUitleg")}</small></button>
       </nav>
       ${Opslag.werktOpslaan() ? "" : `<p class="waarschuwing">${T("geenOpslag")}</p>`}
-      <puzzel-banner vorm="balk" lang="${T.taal}"><button class="ouders-knop">${T("voorOuders")}</button></puzzel-banner>`, "met-balk");
+      ${voet()}`, "met-balk");
+    opTaal();
     op(".wissel", spelerKiezen);
     op(".reis", reisKiezen);
     op(".spellen", () => Spellen.menu());
     op(".kaartknop", () => wereldkaart());
     op(".boek", () => paspoort());
-    op(".ouders-knop", ouderSlot);
   }
 
   /* ---------- op reis ---------- */
@@ -340,89 +353,6 @@
     });
     op(".in", () => kaart.zoom(1.6));
     op(".uit", () => kaart.zoom(1 / 1.6));
-  }
-
-  /* ---------- ouders ---------- */
-  function ouderSlot() {
-    const a = 6 + Math.floor(Math.random() * 4);
-    const b = 6 + Math.floor(Math.random() * 4);
-    scherm(`${balk(T("voorOuders"))}
-      <form class="paneel">
-        <label for="som">${T("controle", a, b)}</label>
-        <input id="som" inputmode="numeric" autocomplete="off">
-        <button class="knop groen">${T("verder")}</button>
-      </form>`);
-    op(".terug", thuis);
-    app.querySelector("form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (Number(app.querySelector("#som").value) === a * b) ouders();
-      else ouderSlot();
-    });
-  }
-
-  function ouders(melding = "") {
-    const inst = Opslag.instellingen();
-    const s = Opslag.speler();
-    const aanUit = (aan) => T(aan ? "aan" : "uit");
-    scherm(`${balk(T("voorOuders"))}
-      <div class="paneel">
-        ${melding ? `<p class="melding">${melding}</p>` : ""}
-        <h2>${T("instellingen")}</h2>
-        <button class="knop schakel" data-naam="geluid">${T("geluid", aanUit(inst.geluid))}</button>
-        <button class="knop schakel" data-naam="vanzelfVerder">${T("vanzelf", aanUit(inst.vanzelfVerder))}</button>
-        <p class="zacht">${T("stil")}</p>
-
-        <h2>${T("taal")}</h2>
-        <div class="voet links">
-          <button class="knop taalknop ${T.taal === "nl" ? "groen" : ""}" data-taal="nl">Nederlands</button>
-          <button class="knop taalknop ${T.taal === "en" ? "groen" : ""}" data-taal="en">English</button>
-        </div>
-        <p class="zacht">${T("taalUitleg")}</p>
-
-        ${IN_APP ? "" : `<h2>${T("beginscherm")}</h2>
-        <p>${T("beginschermUitleg")}</p>`}
-
-        <h2>${T("reserve")}</h2>
-        <p>${T("reserveUitleg")}</p>
-        <textarea id="code" rows="4" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="${T("reserveCode")}"></textarea>
-        <div class="voet">
-          <button class="knop maak">${T("toonCode")}</button>
-          <button class="knop terugzet">${T("zetTerug")}</button>
-        </div>
-
-        ${s ? `<h2>${T("wisKop")}</h2>
-        <button class="knop rood wis">${T("wis", veilig(s.naam))}</button>` : ""}
-
-        <h2>${T("over")}</h2>
-        <p>${T("overUitleg")}</p>
-        <p class="zacht">${T("bronnen")}</p>
-      </div>`);
-    op(".terug", thuis);
-    op(".taalknop", (el) => {
-      if (el.dataset.taal === T.taal) return;
-      T.zet(el.dataset.taal);
-      herlaad();
-    });
-    op(".schakel", (el) => { Opslag.zetInstelling(el.dataset.naam, !inst[el.dataset.naam]); ouders(); });
-    const veld = app.querySelector("#code");
-    op(".maak", (el) => {
-      veld.value = Opslag.exporteer();
-      veld.select();
-      navigator.clipboard?.writeText(veld.value).then(() => { el.textContent = T("gekopieerd"); }, () => {});
-    });
-    op(".terugzet", () => {
-      const n = Opslag.importeer(veld.value);
-      ouders(n ? T("teruggezet", n) : T("geenCode"));
-    });
-    op(".wis", (el) => {
-      if (!el.dataset.zeker) {
-        el.dataset.zeker = "1";
-        el.textContent = T("zeker");
-        return;
-      }
-      Opslag.verwijderSpeler(s.id);
-      spelerKiezen();
-    });
   }
 
   window.App = {

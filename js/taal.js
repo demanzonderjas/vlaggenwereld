@@ -14,22 +14,26 @@
   }
 
   const EN = window.VLAG_EN;
-  const taal = EN ? kies() : "nl";
+  let taal = EN ? kies() : "nl";
   // De keuze meteen bewaren: anders zou een teruggezette speler (in de app) de taal laten omslaan
   if (EN && lees(SLEUTEL) === null) {
     try { localStorage.setItem(SLEUTEL, taal); } catch { /* niets aan te doen */ }
   }
-  document.documentElement.lang = taal;
 
-  // De landen zelf in het Engels
-  if (taal === "en") {
-    const { LANDEN, WERELDDELEN } = window.VLAG_DATA;
+  // De landen in de gekozen taal. De Nederlandse teksten blijven bewaard, zodat je kunt terugwisselen
+  // zonder de pagina te herladen (na herladen vergeet de iOS-app de veilige rand bovenin).
+  const { LANDEN, WERELDDELEN } = window.VLAG_DATA;
+  for (const land of LANDEN) {
+    land.nl = [land.naam, land.hoofdstad, land.dierWeetje, land.etenWeetje];
+    land.hoofdstadNl = land.hoofdstad; // telt in het typspel ook
+  }
+  for (const deel of WERELDDELEN) deel.naamNl = deel.naam;
+  function landenIn(t) {
     for (const land of LANDEN) {
-      const rij = EN.landen[land.code];
-      land.hoofdstadNl = land.hoofdstad; // telt in het typspel ook
-      if (rij) [land.naam, land.hoofdstad, land.dierWeetje, land.etenWeetje] = rij;
+      const rij = t === "en" && EN?.landen[land.code];
+      [land.naam, land.hoofdstad, land.dierWeetje, land.etenWeetje] = rij || land.nl;
     }
-    for (const deel of WERELDDELEN) deel.naam = EN.delen[deel.id] || deel.naam;
+    for (const deel of WERELDDELEN) deel.naam = (t === "en" && EN?.delen[deel.id]) || deel.naamNl;
   }
 
   const meer = (n, een, veel) => `${n} ${n === 1 ? een : veel}`;
@@ -50,7 +54,6 @@
       jeNaam: "Je naam",
       kiesMaatje: "Kies jouw reismaatje:",
       opReisKnop: "Op reis!",
-      door: "Een spel van Puzzel.org",
       draai: "Draai je telefoon rechtop, dan past alles!",
       // thuis
       hoi: (naam) => `Hoi <strong>${naam}</strong>! Waar vliegen we vandaag naartoe?`,
@@ -62,7 +65,6 @@
       wereldkaart: "Wereldkaart", wereldkaartUitleg: "Waar ben je geweest?",
       paspoort: "Mijn paspoort", paspoortUitleg: "Al je stempels",
       geenOpslag: "Let op: op dit apparaat kan het spel nu niets bewaren.",
-      voorOuders: "Voor ouders",
       // op reis
       klaarDeel: " · helemaal klaar!",
       waarHeen: "Waar vliegen we heen?",
@@ -90,34 +92,7 @@
       inzoomen: "Inzoomen",
       uitzoomen: "Uitzoomen",
       legenda: `Tik op een land! <span class="blok licht"></span> nog niet <span class="blok fel"></span> stempel <span class="blok goud"></span> goud`,
-      // ouders
-      controle: (a, b) => `Even controleren: hoeveel is ${a} × ${b}?`,
-      instellingen: "Instellingen",
-      aan: "aan", uit: "uit",
-      geluid: (s) => `Geluidjes: ${s}`,
-      vanzelf: (s) => `Na een goed antwoord vanzelf verder na 1 seconde: ${s}`,
-      stil: "Hoor je niets? Zet dan de stille modus van het apparaat uit.",
       taal: "Taal",
-      taalUitleg: "De namen van de landen en de weetjes veranderen mee. De stempels blijven.",
-      beginscherm: "Op het beginscherm zetten",
-      beginschermUitleg: `Open het spel in Safari, tik op het deelknopje en kies <strong>Zet op beginscherm</strong>.
-        Zo voelt het als een echte app en wist Safari de stempels niet na een tijdje niet spelen.
-        Het icoon op het beginscherm heeft een eigen opslag: zet het er dus op vóór het eerste spel.`,
-      reserve: "Reservekopie",
-      reserveUitleg: "De stempels staan alleen op dit apparaat. Kopieer de code en bewaar hem bijvoorbeeld in Notities.",
-      reserveCode: "Reservecode",
-      toonCode: "Toon en kopieer code",
-      zetTerug: "Zet code terug",
-      gekopieerd: "Gekopieerd!",
-      teruggezet: (n) => `Gelukt: ${meer(n, "speler", "spelers")} teruggezet.`,
-      geenCode: "Dat is geen geldige code.",
-      wisKop: "Speler wissen",
-      wis: (naam) => `Wis ${naam} en alle stempels`,
-      zeker: "Zeker weten? Tik nog een keer om te wissen",
-      over: "Over dit spel",
-      overUitleg: `Vlaggenwereld is een gratis spel van <a href="https://puzzel.org/nl" target="_blank" rel="noopener">Puzzel.org</a>,
-        waar je zelf puzzels, quizzen en spelletjes maakt. Geen reclame en geen account: de stempels blijven op dit apparaat.`,
-      bronnen: `Vlaggen: flag-icons (MIT). Kaart: Natural Earth via world-atlas (ISC).`,
       // spelletjes
       spellen: {
         vlag: ["Zoek de vlag", "Welke vlag hoort bij het land?"],
@@ -203,7 +178,6 @@
       jeNaam: "Your name",
       kiesMaatje: "Pick your travel buddy:",
       opReisKnop: "Let's go!",
-      door: "A game by Puzzel.org",
       draai: "Turn your phone upright so everything fits!",
       hoi: (naam) => `Hi <strong>${naam}</strong>! Where shall we fly today?`,
       stempelsTeller: (rang, n, van) => `<strong>${rang}</strong> · <strong>${n}</strong> of ${van} stamps`,
@@ -214,7 +188,6 @@
       wereldkaart: "World map", wereldkaartUitleg: "Where have you been?",
       paspoort: "My passport", paspoortUitleg: "All your stamps",
       geenOpslag: "Heads up: the game can't save anything on this device right now.",
-      voorOuders: "For parents",
       klaarDeel: " · all done!",
       waarHeen: "Where are we flying?",
       opReisIn: (deel) => `Traveling in ${deel}`,
@@ -239,33 +212,7 @@
       inzoomen: "Zoom in",
       uitzoomen: "Zoom out",
       legenda: `Tap a country! <span class="blok licht"></span> not yet <span class="blok fel"></span> stamp <span class="blok goud"></span> gold`,
-      controle: (a, b) => `Quick check: what is ${a} × ${b}?`,
-      instellingen: "Settings",
-      aan: "on", uit: "off",
-      geluid: (s) => `Sounds: ${s}`,
-      vanzelf: (s) => `Go on by itself 1 second after a right answer: ${s}`,
-      stil: "No sound? Turn off the device's silent mode.",
       taal: "Language",
-      taalUitleg: "Country names and fun facts switch too. The stamps stay.",
-      beginscherm: "Add to Home Screen",
-      beginschermUitleg: `Open the game in Safari, tap the share button and choose <strong>Add to Home Screen</strong>.
-        It then feels like a real app, and Safari won't clear the stamps after a while without playing.
-        The home screen icon has its own storage, so add it before the first game.`,
-      reserve: "Backup",
-      reserveUitleg: "The stamps are only on this device. Copy the code and keep it somewhere safe, like Notes.",
-      reserveCode: "Backup code",
-      toonCode: "Show and copy code",
-      zetTerug: "Restore code",
-      gekopieerd: "Copied!",
-      teruggezet: (n) => `Done: ${meer(n, "player", "players")} restored.`,
-      geenCode: "That's not a valid code.",
-      wisKop: "Delete player",
-      wis: (naam) => `Delete ${naam} and all stamps`,
-      zeker: "Are you sure? Tap again to delete",
-      over: "About this game",
-      overUitleg: `Flag World is a free game by <a href="https://puzzel.org/en" target="_blank" rel="noopener">Puzzel.org</a>,
-        where you make your own puzzles, quizzes and games. No ads and no account: the stamps stay on this device.`,
-      bronnen: `Flags: flag-icons (MIT). Map: Natural Earth via world-atlas (ISC).`,
       spellen: {
         vlag: ["Find the flag", "Which flag goes with the country?"],
         naam: ["Which country?", "Whose flag is this?"],
@@ -336,13 +283,14 @@
     }
   };
 
-  const tekst = TEKST[taal];
+  let tekst = TEKST[taal];
   // T("sleutel", ...waarden): een tekst, of een functie die de waarden invult
   function T(sleutel, ...waarden) {
     const t = tekst[sleutel] ?? TEKST.nl[sleutel];
     return typeof t === "function" ? t(...waarden) : t;
   }
   T.taal = taal;
+  T.wereld = 0; // telt op bij elke taalwissel, zodat anderen weten dat ze opnieuw moeten opbouwen
   // Een land midden in een zin, met lidwoord waar dat hoort: "het Verenigd Koninkrijk", "the Bahamas".
   // T.Land: aan het begin van een zin.
   const LIDWOORD = {
@@ -351,11 +299,25 @@
   };
   T.land = (land) => (LIDWOORD[taal][land.code] ? `${LIDWOORD[taal][land.code]} ${land.naam}` : land.naam);
   T.Land = (land) => { const t = T.land(land); return t[0].toUpperCase() + t.slice(1); };
-  T.ook = taal === "en" ? EN.ook : null; // andere namen voor het typspel
   T.zet = (nieuw) => {
     try { localStorage.setItem(SLEUTEL, nieuw); } catch { /* niets aan te doen */ }
     window.Bewaar?.schrijf(SLEUTEL, nieuw);
   };
-  document.title = tekst.titel;
+  // Alles in een andere taal zetten (en onthouden); het scherm opnieuw tekenen doet de aanroeper
+  function zetTaal(nieuw) {
+    taal = EN ? nieuw : "nl";
+    tekst = TEKST[taal];
+    T.taal = taal;
+    T.ook = taal === "en" ? EN.ook : null; // andere namen voor het typspel
+    T.wereld++;
+    landenIn(taal);
+    document.documentElement.lang = taal;
+    document.title = tekst.titel;
+  }
+  T.wissel = (nieuw) => {
+    T.zet(nieuw);
+    zetTaal(nieuw);
+  };
+  zetTaal(taal);
   window.T = T;
 })();
