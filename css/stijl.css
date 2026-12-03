@@ -280,7 +280,7 @@ input, textarea { background: #fff; border: 3px solid var(--inkt); border-radius
 .keuzes.namen .optie:nth-child(2) { background: #b9e6ff; }
 .keuzes.namen .optie:nth-child(3) { background: #ffcfe0; }
 .keuzes.namen .optie:nth-child(4) { background: #cdf2c4; }
-.keuzes .optie.juist { background: var(--groen); color: #fff; animation: plof 0.4s; }
+.keuzes .optie.juist, .keuzes.namen .optie.juist { background: var(--groen); color: #fff; animation: plof 0.4s; }
 .keuzes .optie.onjuist { opacity: 0.4; box-shadow: none; transform: translateY(4px); }
 
 .vol .vraag { flex: 1; min-height: 0; margin-top: 0; gap: 10px; }
