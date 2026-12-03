@@ -15,7 +15,16 @@ const ADRES = "http://localhost:8765/";
 const TOESTELLEN = {
   iphone: { breed: 402, hoog: 874, schaal: 3 }, // 1206 x 2622: App Store Connect wil "medium display", de grotere iPhones gebruiken die ook
   ipad: { breed: 1032, hoog: 1376, schaal: 2 }, // 2064 x 2752
-  android: { breed: 360, hoog: 640, schaal: 3 } // 1080 x 1920: Google Play wil hoogstens 2:1
+  android: { breed: 360, hoog: 640, schaal: 3 }, // 1080 x 1920: Google Play wil hoogstens 2:1
+  // Google Play-tablets (7 en 10 inch) willen 16:9 of 9:16; het spel zelf draait liggend op tabletformaat
+  tablet: { breed: 1280, hoog: 720, schaal: 2, ruw: { breed: 1180, hoog: 820 } } // 2560 x 1440
+};
+// Kop en kader per toestel
+const MAAT = {
+  iphone: { kopBoven: 64, kop: 40, kopBreed: 340, regels: 2, kaderBoven: 34, kader: 86, hoek: 46 },
+  ipad: { kopBoven: 70, kop: 58, kopBreed: 820, regels: 2, kaderBoven: 44, kader: 84, hoek: 38 },
+  android: { kopBoven: 44, kop: 34, kopBreed: 340, regels: 2, kaderBoven: 26, kader: 80, hoek: 28 },
+  tablet: { kopBoven: 30, kop: 46, kopBreed: 1100, regels: 1, kaderBoven: 22, kader: 62, hoek: 30 }
 };
 const ALLEEN = process.env.TOESTEL; // bijv. TOESTEL=android om alleen die te maken
 
@@ -65,7 +74,8 @@ const browser = await webkit.launch();
 for (const taal of ["nl", "en"]) {
   for (const [naam, t] of Object.entries(TOESTELLEN)) {
     if (ALLEEN && naam !== ALLEEN) continue;
-    const ctx = await browser.newContext({ viewport: { width: t.breed, height: t.hoog }, deviceScaleFactor: t.schaal, hasTouch: true, isMobile: naam === "iphone" });
+    const scherm = t.ruw || { breed: t.breed, hoog: t.hoog };
+    const ctx = await browser.newContext({ viewport: { width: scherm.breed, height: scherm.hoog }, deviceScaleFactor: t.schaal, hasTouch: true, isMobile: naam === "iphone" });
     const p = await ctx.newPage();
     await p.goto(ADRES);
     const landen = await p.evaluate(() => window.VLAG_DATA.LANDEN.map((l) => ({ code: l.code, deel: l.deel })));
@@ -87,6 +97,7 @@ for (const taal of ["nl", "en"]) {
       const ruw = await p.screenshot();
       fs.writeFileSync(path.join(UIT, taal, `${naam}-ruw-${i + 1}.png`), ruw);
       // Opmaken: kop bovenaan, het scherm eronder in een afgerond kader
+      const m = MAAT[naam];
       const opmaakCtx = await browser.newContext({ viewport: { width: t.breed, height: t.hoog }, deviceScaleFactor: t.schaal });
       const opmaak = await opmaakCtx.newPage();
       await opmaak.setContent(`<!doctype html><html><head><style>
@@ -94,9 +105,9 @@ for (const taal of ["nl", "en"]) {
         html, body { margin: 0; width: ${t.breed}px; height: ${t.hoog}px; overflow: hidden; }
         body { background: radial-gradient(rgb(255 255 255 / 0.35) 2.5px, transparent 3.5px) 0 0 / 26px 26px, linear-gradient(#7fc8ff, #b9e6ff);
           font-family: Fredoka, sans-serif; color: #3a2d63; display: flex; flex-direction: column; align-items: center; }
-        h1 { margin: ${naam === "ipad" ? 70 : naam === "android" ? 44 : 64}px 30px 0; font-size: ${naam === "ipad" ? 58 : naam === "android" ? 34 : 40}px; line-height: 1.12; font-weight: 700; text-align: center; max-width: ${naam === "ipad" ? 820 : 340}px;
-          min-height: 2.24em; display: flex; align-items: center; justify-content: center; }
-        .kader { margin-top: ${naam === "ipad" ? 44 : naam === "android" ? 26 : 34}px; width: ${naam === "ipad" ? 84 : naam === "android" ? 80 : 86}%; border: 7px solid #3a2d63; border-radius: ${naam === "ipad" ? 38 : naam === "android" ? 28 : 46}px; overflow: hidden; box-shadow: 0 14px 0 rgb(58 45 99 / 0.25); background: #fff; }
+        h1 { margin: ${m.kopBoven}px 30px 0; font-size: ${m.kop}px; line-height: 1.12; font-weight: 700; text-align: center; max-width: ${m.kopBreed}px;
+          min-height: ${m.regels * 1.12}em; display: flex; align-items: center; justify-content: center; }
+        .kader { margin-top: ${m.kaderBoven}px; width: ${m.kader}%; border: 7px solid #3a2d63; border-radius: ${m.hoek}px; overflow: hidden; box-shadow: 0 14px 0 rgb(58 45 99 / 0.25); background: #fff; }
         img { display: block; width: 100%; }
       </style></head><body><h1>${KOPPEN[taal][i]}</h1><div class="kader"><img src="data:image/png;base64,${ruw.toString("base64")}"></div></body></html>`);
       await opmaak.evaluate(() => document.fonts.ready);
@@ -113,7 +124,7 @@ const ONDER = { nl: "Leer alle vlaggen en hoofdsteden van de wereld", en: "Learn
 const TITEL = { nl: "Vlaggenwereld", en: "Flag World" };
 const icoon = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "../assets/icon-only.png")).toString("base64");
 for (const taal of ["nl", "en"]) {
-  if (ALLEEN && ALLEEN !== "android") break;
+  if (ALLEEN && ALLEEN !== "android") break; // alleen bij een volledige run of TOESTEL=android
   const ctx = await browser.newContext({ viewport: { width: 1024, height: 500 }, deviceScaleFactor: 1 });
   const p = await ctx.newPage();
   await p.setContent(`<!doctype html><html><head><style>
