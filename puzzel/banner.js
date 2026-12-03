@@ -4,6 +4,9 @@
      lang="nl|en"       taal van de tekst en de link (standaard: de taal van de pagina)
      href="..."         waar de link heen gaat (standaard https://puzzel.org/<taal>)
      gate="false"       geen rekensom vooraf (standaard: wel, want het zijn kinderspellen)
+     vorm="balk"        een smalle voettekst over de hele breedte in plaats van een kaartje;
+                        wat je erin zet (bijv. een knop "Voor ouders") komt rechts in de balk
+   Kleur van de balk: zet --puzzel-banner-achtergrond op het element (standaard wit).
    Werkt zonder bouwstap, met eigen opmaak in een shadow root, dus los van de css van het spel. */
 (function () {
   if (customElements.get("puzzel-banner")) return;
@@ -28,6 +31,17 @@
     .pijl { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #549065; color: #fff; display: grid; place-items: center; }
     .pijl svg { width: 16px; height: 16px; }
     @media (max-width: 340px) { .oproep { display: none; } .strook { justify-content: space-between; } }
+    :host([vorm="balk"]) { max-width: none; margin: 0; }
+    .balk { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; box-sizing: border-box;
+      padding: 6px 16px; background: var(--puzzel-banner-achtergrond, #fff); border-top: 2px solid rgb(31 27 23 / 0.1); }
+    .balk .strook { width: auto; padding: 6px 8px; margin-left: -8px; gap: 8px; border: 0; background: none; box-shadow: none; border-radius: 12px; }
+    .balk .strook:active { transform: none; background: rgb(31 27 23 / 0.06); }
+    .balk .door { font-size: 0.8rem; opacity: 0.75; }
+    .balk .merk { flex-direction: row; align-items: center; gap: 8px; }
+    .balk .merk svg { height: 22px; }
+    .balk .pijl { width: 22px; height: 22px; }
+    .balk .pijl svg { width: 12px; height: 12px; }
+    .balk ::slotted(*) { flex: none; }
     .scherm { box-sizing: border-box; position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgb(31 27 23 / 0.55); }
     .slot { box-sizing: border-box; width: min(100%, 360px); margin: 0; background: #fff; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 40px rgb(0 0 0 / 0.25); }
     .slot p { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
@@ -48,12 +62,13 @@
       this.t = t;
       this.href = this.getAttribute("href") || `https://puzzel.org/${TEKST[taal] ? taal : "en"}`;
       const wortel = this.attachShadow({ mode: "open" });
-      wortel.innerHTML = `<style>${STIJL}</style>
-        <button class="strook" type="button" aria-label="${t.door} Puzzel.org">
+      const balk = this.getAttribute("vorm") === "balk";
+      const knop = `<button class="strook" type="button" aria-label="${t.door} Puzzel.org">
           <span class="merk"><span class="door">${t.door}</span>${LOGO}</span>
-          <span class="oproep">${t.oproep}</span>
+          ${balk ? "" : `<span class="oproep">${t.oproep}</span>`}
           <span class="pijl">${PIJL}</span>
         </button>`;
+      wortel.innerHTML = `<style>${STIJL}</style>${balk ? `<div class="balk">${knop}<slot></slot></div>` : knop}`;
       wortel.querySelector(".strook").addEventListener("click", () => {
         if (this.getAttribute("gate") === "false") this.open();
         else this.vraagEerst();

@@ -50,7 +50,7 @@ Dat zet het spel in `www/` (`tools/maak-www.js`, met `js/capacitor.js` en `js/ap
 
 ## Puzzel.org-strook
 
-`puzzel/banner.js` is de strook "Een spel van Puzzel.org" met het logo, bedoeld voor alle spellen van Puzzel.org: één bestand zonder bouwstap, met eigen opmaak (shadow DOM). Gebruik `<script src="puzzel/banner.js"></script>` en `<puzzel-banner lang="nl"></puzzel-banner>`. Een tik vraagt eerst een rekensom voor ouders (zet `gate="false"` om dat over te slaan); daarna opent puzzel.org in de juiste taal. Het logo komt uit puzzel-svelte (`static/logo-puzzel.svg`, ook in `puzzel/logo.svg`).
+`puzzel/banner.js` is de strook "Een spel van Puzzel.org" met het logo, bedoeld voor alle spellen van Puzzel.org: één bestand zonder bouwstap, met eigen opmaak (shadow DOM). Gebruik `<script src="puzzel/banner.js"></script>` en `<puzzel-banner lang="nl"></puzzel-banner>`. Met `vorm="balk"` wordt het een smalle voettekst over de hele breedte; wat je erin zet (zoals de knop "Voor ouders") komt rechts, en `--puzzel-banner-achtergrond` zet de kleur. Vlaggenwereld gebruikt de balk onderaan het welkomst- en beginscherm (`#app.met-balk` in `css/stijl.css`). Een tik vraagt eerst een rekensom voor ouders (zet `gate="false"` om dat over te slaan); daarna opent puzzel.org in de juiste taal. Het logo komt uit puzzel-svelte (`static/logo-puzzel.svg`, ook in `puzzel/logo.svg`).
 
 ## Bewaren
 

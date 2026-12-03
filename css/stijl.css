@@ -491,5 +491,11 @@ body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: v
   .soort-letters.hs .lijst { width: min(46%, 17vh); }
 }
 
-/* De Puzzel.org-strook (puzzel/banner.js) onderaan: boven de heuvels, met wat ruimte */
-puzzel-banner { position: relative; z-index: 1; margin-bottom: 8px; }
+/* De Puzzel.org-balk (puzzel/banner.js, vorm="balk") onderaan het welkomst- en beginscherm: over de hele
+   breedte, tegen de onderkant van het scherm (of na de inhoud als die langer is), in de lucht-kleur van de
+   strook bovenin. "Voor ouders" staat er rechts in. */
+#app.met-balk { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+#app.met-balk > puzzel-banner { position: relative; z-index: 2; margin-top: auto; width: 100vw; margin-left: calc(50% - 50vw);
+  margin-bottom: calc(-24px - var(--vo)); padding-bottom: var(--vo); --puzzel-banner-achtergrond: #9fdcff; background: #9fdcff; }
+#app.met-balk > :nth-last-child(2) { margin-bottom: 24px; }
+puzzel-banner .ouders-knop { margin: 0; min-height: 40px; background: rgb(255 255 255 / 0.7); }
