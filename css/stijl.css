@@ -503,3 +503,23 @@ body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: v
 .taalkeuze { display: flex; gap: 4px; padding: 3px; border-radius: 99px; background: rgb(255 255 255 / 0.6); }
 .taalknop { min-width: 46px; min-height: 38px; padding: 0 12px; border-radius: 99px; font-family: var(--kop); font-weight: 700; font-size: 0.95rem; color: var(--inkt); }
 .taalknop.actief { background: #fff; box-shadow: 0 2px 0 rgb(58 45 99 / 0.2); }
+
+/* Hover: knoppen, vlaggen, tegels en kaarten komen iets omhoog als je er met de muis op staat.
+   Alleen met een echte muis of trackpad, zodat op iPad en telefoon niets blijft "hangen" na een tik.
+   "translate" (los van transform) laat scheve blokjes en zegels gewoon scheef staan. */
+.rond, .pil, .knop, .tegel, .optie, .blokje, .avatar, button.zegel, .mkaart {
+  transition: translate 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rond:hover, button.pil:hover, .knop:hover, .avatar:hover,
+  .tegel:not(:disabled):hover, .optie:not(:disabled):not(.juist):hover, .blokje:not(:disabled):hover {
+    translate: 0 -3px;
+    box-shadow: 0 8px 0 var(--inkt);
+    filter: brightness(1.04) saturate(1.05);
+  }
+  .avatar.gekozen:hover { box-shadow: 0 12px 0 var(--inkt); }
+  button.zegel:hover, .mkaart:not(.om):hover { translate: 0 -3px; filter: brightness(1.04); }
+  .mkaart:not(.om):hover > span { box-shadow: 0 8px 0 var(--inkt); }
+  /* indrukken blijft zoals het was */
+  .rond:active, button.pil:active, .knop:active, .tegel:active, .optie:active, .blokje:active, .avatar:active { translate: 0 0; }
+}
