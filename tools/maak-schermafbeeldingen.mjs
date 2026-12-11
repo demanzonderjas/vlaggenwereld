@@ -8,7 +8,9 @@ import path from "path";
 import { createRequire } from "module";
 
 const [pwPad, uitArg] = process.argv.slice(2);
-const { webkit } = createRequire(import.meta.url)(pwPad);
+// Standaard WebKit (zoals Safari); BROWSER=chromium als die van deze playwright-versie er niet is
+const pw = createRequire(import.meta.url)(pwPad);
+const motor = pw[process.env.BROWSER || "webkit"];
 const UIT = uitArg || path.join(path.dirname(new URL(import.meta.url).pathname), "../art/app-store");
 const ADRES = "http://localhost:8765/";
 
@@ -32,8 +34,18 @@ const KOPPEN = {
   nl: ["Leer alle vlaggen van de wereld", "Weetjes over dieren en eten", "Zes vrolijke spelletjes",
     "Ontdek waar elk land ligt", "Ook alle hoofdsteden", "Verzamel stempels in je paspoort"],
   en: ["Learn every flag in the world", "Fun facts about animals and food", "Six cheerful games",
-    "Find where every country is", "All the capitals too", "Collect stamps in your passport"]
+    "Find where every country is", "All the capitals too", "Collect stamps in your passport"],
+  de: ["Lerne alle Flaggen der Welt", "Wissen über Tiere und Essen", "Sechs fröhliche Spiele",
+    "Entdecke, wo jedes Land liegt", "Auch alle Hauptstädte", "Sammle Stempel in deinem Pass"],
+  fr: ["Apprends tous les drapeaux du monde", "Des anecdotes sur les animaux et la cuisine", "Six jeux joyeux",
+    "Découvre où se trouve chaque pays", "Toutes les capitales aussi", "Collectionne des tampons"],
+  es: ["Aprende todas las banderas del mundo", "Datos curiosos de animales y comida", "Seis juegos divertidos",
+    "Descubre dónde está cada país", "También todas las capitales", "Colecciona sellos en tu pasaporte"],
+  it: ["Impara tutte le bandiere del mondo", "Curiosità su animali e cibo", "Sei giochi allegri",
+    "Scopri dove si trova ogni paese", "Anche tutte le capitali", "Raccogli timbri sul passaporto"]
 };
+// Welke talen (standaard alle); bijv. TALEN=de,fr
+const TALEN = (process.env.TALEN || "nl,en,de,fr,es,it").split(",");
 
 // Een speler met wat voortgang; Zuid-Amerika nog leeg, zodat "Op reis" met Brazilië begint
 function demo(landen) {
@@ -50,6 +62,8 @@ function demo(landen) {
   return { actief: "demo", spelers: [{ id: "demo", naam: "Lotte", dier: "eenhoorn", sterren: 214, landen: stempels, hoofdsteden: hs }], instellingen: { geluid: false, vanzelfVerder: false } };
 }
 
+// Het lettertype zelf in de opmaakpagina's (een lege pagina mag in Chromium niet bij localhost)
+const FONT = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "../fonts/Fredoka.ttf")).toString("base64");
 const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // De zes schermen; elk zet de pagina klaar
@@ -70,8 +84,8 @@ const SCHERMEN = [
   async (p) => p.evaluate(() => { App.thuis(); document.querySelector(".boek").click(); })
 ];
 
-const browser = await webkit.launch();
-for (const taal of ["nl", "en"]) {
+const browser = await motor.launch();
+for (const taal of TALEN) {
   for (const [naam, t] of Object.entries(TOESTELLEN)) {
     if (ALLEEN && naam !== ALLEEN) continue;
     const scherm = t.ruw || { breed: t.breed, hoog: t.hoog };
@@ -101,7 +115,7 @@ for (const taal of ["nl", "en"]) {
       const opmaakCtx = await browser.newContext({ viewport: { width: t.breed, height: t.hoog }, deviceScaleFactor: t.schaal });
       const opmaak = await opmaakCtx.newPage();
       await opmaak.setContent(`<!doctype html><html><head><style>
-        @font-face { font-family: Fredoka; src: url("${ADRES}fonts/Fredoka.ttf"); font-weight: 300 700; }
+        @font-face { font-family: Fredoka; src: url(data:font/ttf;base64,${FONT}); font-weight: 300 700; }
         html, body { margin: 0; width: ${t.breed}px; height: ${t.hoog}px; overflow: hidden; }
         body { background: radial-gradient(rgb(255 255 255 / 0.35) 2.5px, transparent 3.5px) 0 0 / 26px 26px, linear-gradient(#7fc8ff, #b9e6ff);
           font-family: Fredoka, sans-serif; color: #3a2d63; display: flex; flex-direction: column; align-items: center; }
@@ -120,15 +134,17 @@ for (const taal of ["nl", "en"]) {
   }
 }
 // Google Play: de "feature graphic" (1024 x 500) per taal
-const ONDER = { nl: "Leer alle vlaggen en hoofdsteden van de wereld", en: "Learn every flag and capital in the world" };
-const TITEL = { nl: "Vlaggenwereld", en: "Flag World" };
+const ONDER = { nl: "Leer alle vlaggen en hoofdsteden van de wereld", en: "Learn every flag and capital in the world",
+  de: "Lerne alle Flaggen und Hauptstädte der Welt", fr: "Apprends tous les drapeaux et capitales du monde",
+  es: "Aprende todas las banderas y capitales del mundo", it: "Impara tutte le bandiere e capitali del mondo" };
+const TITEL = { nl: "Vlaggenwereld", en: "Flag World", de: "Flaggenwelt", fr: "Drapeaux du monde", es: "Banderas del mundo", it: "Bandiere del mondo" };
 const icoon = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "../assets/icon-only.png")).toString("base64");
-for (const taal of ["nl", "en"]) {
+for (const taal of TALEN) {
   if (ALLEEN && ALLEEN !== "android") break; // alleen bij een volledige run of TOESTEL=android
   const ctx = await browser.newContext({ viewport: { width: 1024, height: 500 }, deviceScaleFactor: 1 });
   const p = await ctx.newPage();
   await p.setContent(`<!doctype html><html><head><style>
-    @font-face { font-family: Fredoka; src: url("${ADRES}fonts/Fredoka.ttf"); font-weight: 300 700; }
+    @font-face { font-family: Fredoka; src: url(data:font/ttf;base64,${FONT}); font-weight: 300 700; }
     html, body { margin: 0; width: 1024px; height: 500px; overflow: hidden; }
     body { background: radial-gradient(rgb(255 255 255 / 0.35) 2.5px, transparent 3.5px) 0 0 / 26px 26px, linear-gradient(#8cd0ff, #cdeeff);
       font-family: Fredoka, sans-serif; color: #3a2d63; display: flex; align-items: center; gap: 48px; padding: 0 70px; box-sizing: border-box; }
