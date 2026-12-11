@@ -11,7 +11,7 @@
   // Let op: een plugin-object nooit uit een async functie teruggeven of awaiten (het heeft een "then")
   const Voorkeuren = cap.registerPlugin("Preferences");
   const AppPlugin = cap.registerPlugin("App");
-  const SLEUTELS = ["vlaggenspel-v1", "vlaggenspel-taal"];
+  const SLEUTELS = ["vlaggenspel-v1", "vlaggenspel-taal", "vlaggenspel-talen"];
   const lees = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 
   window.Bewaar = {

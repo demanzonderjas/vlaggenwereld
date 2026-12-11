@@ -500,10 +500,15 @@ body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: v
 #app.met-balk > puzzel-banner { position: relative; z-index: 2; margin-top: auto; width: 100vw; margin-left: calc(50% - 50vw);
   margin-bottom: calc(-24px - var(--vo)); padding-bottom: var(--vo); --puzzel-banner-achtergrond: #9fdcff; background: #9fdcff; }
 #app.met-balk > :nth-last-child(2) { margin-bottom: 24px; }
-/* NL | EN rechts in de balk */
-.taalkeuze { display: flex; gap: 4px; padding: 3px; border-radius: 99px; background: rgb(255 255 255 / 0.6); }
-.taalknop { min-width: 46px; min-height: 38px; padding: 0 12px; border-radius: 99px; font-family: var(--kop); font-weight: 700; font-size: 0.95rem; color: var(--inkt); }
-.taalknop.actief { background: #fff; box-shadow: 0 2px 0 rgb(58 45 99 / 0.2); }
+/* De taalknop rechts in de balk, en het lijstje met talen */
+.taalknop { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 99px; background: rgb(255 255 255 / 0.7);
+  font-family: var(--kop); font-weight: 700; font-size: 0.95rem; color: var(--inkt); }
+.taalknop .ico { width: 1.25em; height: 1.25em; vertical-align: 0; }
+.blad.talen { width: min(100%, 440px); background: var(--papier); border: 3px solid var(--inkt); border-radius: var(--hoek); box-shadow: 0 6px 0 rgb(58 45 99 / 0.2); padding: 22px; }
+.blad.talen .sluit { top: 12px; right: 12px; width: 48px; height: 48px; }
+.blad.talen h2 { display: flex; align-items: center; gap: 10px; margin: 6px 0 18px; }
+.taallijst { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.taallijst .knop { min-height: 58px; padding: 8px 12px; font-size: 1.15rem; }
 
 /* Hover: knoppen, vlaggen, tegels en kaarten komen iets omhoog als je er met de muis op staat.
    Alleen met een echte muis of trackpad, zodat op iPad en telefoon niets blijft "hangen" na een tik.

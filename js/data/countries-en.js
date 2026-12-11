@@ -1,5 +1,6 @@
 /* English texts for every country. Same codes as countries.js. */
-window.VLAG_EN = {
+window.VLAG_TALEN = window.VLAG_TALEN || {};
+window.VLAG_TALEN.en = {
   delen: { europa: "Europe", azie: "Asia", afrika: "Africa", "noord-amerika": "North America", "zuid-amerika": "South America", oceanie: "Oceania" },
   // code: [name, capital, animalFact, foodFact]
   landen: {
@@ -210,6 +211,25 @@ window.VLAG_EN = {
     nr: ["Nauru", "Yaren", "The frigatebird is a well-known bird on this tiny island.", "On Nauru, people love to eat fish from the sea."],
     tv: ["Tuvalu", "Funafuti", "The coconut crab is huge and can climb palm trees.", "Coconut is in almost all the food here."]
   },
+  // The name in the middle of a sentence and with "of" (only where it takes "the")
+  zin: {
+    nl: ["the Netherlands", "of the Netherlands"],
+    gb: ["the United Kingdom", "of the United Kingdom"],
+    ae: ["the United Arab Emirates", "of the United Arab Emirates"],
+    ph: ["the Philippines", "of the Philippines"],
+    mv: ["the Maldives", "of the Maldives"],
+    cd: ["the Democratic Republic of the Congo", "of the Democratic Republic of the Congo"],
+    cg: ["the Republic of the Congo", "of the Republic of the Congo"],
+    cf: ["the Central African Republic", "of the Central African Republic"],
+    sc: ["the Seychelles", "of the Seychelles"],
+    km: ["the Comoros", "of the Comoros"],
+    us: ["the United States", "of the United States"],
+    bs: ["the Bahamas", "of the Bahamas"],
+    do: ["the Dominican Republic", "of the Dominican Republic"],
+    sb: ["the Solomon Islands", "of the Solomon Islands"],
+    mh: ["the Marshall Islands", "of the Marshall Islands"],
+    gm: ["the Gambia", "of the Gambia"]
+  },
   // Other names a child may type in the "type the country" game (forgiving spelling check also runs on these)
   ook: {
     nl: ["Holland", "The Netherlands"],
@@ -240,5 +260,6 @@ window.VLAG_EN = {
     vc: ["Saint Vincent", "St Vincent", "St Vincent and the Grenadines"],
     lc: ["St Lucia"],
     pg: ["Papua"]
-  }
+  },
+  hsOok: {}
 };

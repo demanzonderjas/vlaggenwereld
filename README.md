@@ -1,6 +1,6 @@
 # Vlaggenwereld / Flag World
 
-Een vlaggenspel voor kinderen: alle 195 landen, met hoofdstad, plek op de wereld en een weetje over een dier en over eten. In het Nederlands en het Engels, voor iPad, telefoon en computer, als website en als app.
+Een vlaggenspel voor kinderen: alle 195 landen, met hoofdstad, plek op de wereld en een weetje over een dier en over eten. In het Nederlands, Engels, Duits, Frans, Spaans en Italiaans, voor iPad, telefoon en computer, als website en als app.
 
 ## Spelen
 
@@ -28,7 +28,14 @@ vercel deploy --prod
 
 ## Talen
 
-Alle teksten van het spel staan in `js/taal.js`, de Engelse landen, hoofdsteden en weetjes in `js/data/countries-en.js`. Het spel volgt de taal van het apparaat (wie al speelde houdt Nederlands); met NL | EN onderaan het welkomst- en beginscherm wissel je meteen, zonder herladen (`T.wissel` in `js/taal.js`). Een nieuwe tekst: zet hem in beide talen in `js/taal.js`.
+Nederlands, Engels, Duits, Frans, Spaans en Italiaans. Alle teksten van het spel staan in `js/taal.js`; de landen, hoofdsteden en weetjes in het Nederlands in `js/data/countries.js`, in de andere talen in `js/data/countries-<taal>.js` (`window.VLAG_TALEN.<taal>`). Zo'n taalbestand heeft ook:
+
+- `zin`: hoe een land midden in een zin heet en met "van" ervoor, waar dat niet gewoon de naam is ("la France" / "de la France", "der Irak" / "vom Irak"). De zinnen in `js/taal.js` krijgen een land mee en kiezen daarmee zelf (`land`, `Land`, `van`, en `mv` voor een meervoudig werkwoord: "Wo liegen die Niederlande?").
+- `ook` en `hsOok`: andere namen die in het typspel ook goed zijn. Een hoofdstad mag in elke taal van het spel.
+
+Het spel volgt de taal van het apparaat (onbekend: Engels; wie al speelde voordat er Engels was houdt Nederlands). Wie in de tijd van alleen NL | EN Engels kreeg op een Duits, Frans, Spaans of Italiaans apparaat, krijgt één keer zijn eigen taal (`vlaggenspel-talen`). De knop met het wereldbolletje onderaan het welkomst- en beginscherm opent de taalkeuze; wisselen gaat meteen, zonder herladen (`T.wissel`). Een nieuwe tekst: zet hem in alle talen in `js/taal.js` (ontbreekt hij, dan valt het spel terug op Engels).
+
+In de iOS-app ziet de webview alleen talen die de app zelf kent: daarom heeft `ios/App/App` een `<taal>.lproj` per taal (en `CFBundleLocalizations` in `Info.plist`). De naam onder het icoon: Vlaggenwereld, Flag World, Flaggenwelt, Drapeaux, Banderas, Bandiere (iOS: `InfoPlist.strings`, Android: `res/values-<taal>/strings.xml`).
 
 ## De apps (iOS en Android)
 
@@ -43,14 +50,14 @@ Dat zet het spel in `www/` (`tools/maak-www.js`, met `js/capacitor.js` en `js/ap
 - Bundle id `org.puzzel.vlaggenwereld`, Apple-team 8SKCX47WYD. App Store Connect: app "Vlaggenwereld", TestFlight-groep "Familie".
 - In de app gaan de stempels ook naar de eigen opslag van de app (Preferences): iOS kan de opslag van de webview opruimen. Staat er niets in de webview, dan komt alles daarvandaan terug.
 - Telefoons staan altijd rechtop, tablets mogen alle kanten op. De terugknop van Android doet hetzelfde als de terugknop in het spel.
-- Naam onder het icoon: Vlaggenwereld (Nederlands), Flag World (Engels).
+- Naam onder het icoon: per taal, zie Talen.
 - Icoon en opstartscherm: `npm run app:iconen`.
 - Een nieuwe versie naar TestFlight: verhoog `CURRENT_PROJECT_VERSION` (en bij een nieuwe versie `MARKETING_VERSION`) in Xcode, `npm run app:build`, dan `xcodebuild archive` en `-exportArchive` met `method app-store-connect` en `destination upload`.
 - Privacy: `privacy.html` (op de website, voor de stores).
 
 ## Puzzel.org-strook
 
-`puzzel/banner.js` is de strook "Een spel van Puzzel.org" met het logo, bedoeld voor alle spellen van Puzzel.org: één bestand zonder bouwstap, met eigen opmaak (shadow DOM). Gebruik `<script src="puzzel/banner.js"></script>` en `<puzzel-banner lang="nl"></puzzel-banner>`. Met `vorm="balk"` wordt het een smalle voettekst over de hele breedte; wat je erin zet (in Vlaggenwereld de taalkeuze NL | EN) komt rechts, en `--puzzel-banner-achtergrond` zet de kleur. Vlaggenwereld gebruikt de balk onderaan het welkomst- en beginscherm (`#app.met-balk` in `css/stijl.css`). Een tik vraagt eerst een rekensom voor ouders (zet `gate="false"` om dat over te slaan); daarna opent puzzel.org in de juiste taal. Het logo komt uit puzzel-svelte (`static/logo-puzzel.svg`, ook in `puzzel/logo.svg`).
+`puzzel/banner.js` is de strook "Een spel van Puzzel.org" met het logo, bedoeld voor alle spellen van Puzzel.org: één bestand zonder bouwstap, met eigen opmaak (shadow DOM). Gebruik `<script src="puzzel/banner.js"></script>` en `<puzzel-banner lang="nl"></puzzel-banner>`. Met `vorm="balk"` wordt het een smalle voettekst over de hele breedte; wat je erin zet (in Vlaggenwereld de taalknop) komt rechts, en `--puzzel-banner-achtergrond` zet de kleur. Vlaggenwereld gebruikt de balk onderaan het welkomst- en beginscherm (`#app.met-balk` in `css/stijl.css`). Een tik vraagt eerst een rekensom voor ouders (zet `gate="false"` om dat over te slaan); daarna opent puzzel.org in de juiste taal. Het logo komt uit puzzel-svelte (`static/logo-puzzel.svg`, ook in `puzzel/logo.svg`).
 
 ## Bewaren
 
@@ -64,7 +71,7 @@ Stempels staan in de opslag van de browser op dat apparaat, per speler (in de ap
 | `js/tekeningen.js` | alle getekende dieren en gerechten |
 | `js/plaatjes.js` | Pip, tegels en landschap |
 | `js/app.js`, `js/spellen.js` | schermen en spelletjes |
-| `js/taal.js`, `js/data/countries-en.js` | Nederlandse en Engelse teksten |
+| `js/taal.js`, `js/data/countries-<taal>.js` | teksten in alle talen |
 | `ios/`, `android/`, `capacitor.config.json` | de apps |
 | `css/stijl.css` | vormgeving |
 | `tools/` | kaart en iconen opnieuw maken; `tekeningen.html` toont alle tekeningen |

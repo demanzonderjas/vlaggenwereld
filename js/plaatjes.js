@@ -125,6 +125,7 @@
     hulp: lijn("M9 18h6M10 21h4M8 14a6 6 0 118 0q-1 1-1 2H9q0-1-1-2z"),
     stempel: svg("0 0 24 24", `<rect x="4" y="3" width="16" height="18" rx="1" fill="#fff" stroke="#3a2d63" stroke-width="2"/><rect x="7" y="6" width="10" height="9" fill="#7fd3ff"/><circle cx="12" cy="10" r="2.6" fill="#ffc83d"/><path d="M7 18h10" stroke="#3a2d63" stroke-width="2"/>`, "ico"),
     beker: svg("0 0 24 24", `<path d="M7 3h10v6a5 5 0 01-10 0zM7 5H3q0 6 5 6M17 5h4q0 6-5 6" fill="#ffc83d" stroke="#3a2d63" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 14v4M8 21h8l-1-3H9z" fill="#ffc83d" stroke="#3a2d63" stroke-width="1.8" stroke-linejoin="round"/>`, "ico"),
+    taal: svg("0 0 24 24", `<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3.4 3.2-3.4 14.8 0 18M12 3c3.4 3.2 3.4 14.8 0 18"/></g>`, "ico"),
     ster: svg("0 0 24 24", `<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#ffc83d" stroke="#e59a00" stroke-width="1.4" stroke-linejoin="round"/>`, "ico")
   };
 

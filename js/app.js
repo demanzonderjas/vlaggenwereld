@@ -30,19 +30,35 @@
     return n === null ? "" : n >= 3 ? "goud" : "gehad";
   };
 
-  // NL | EN in de voettekst; wisselen laadt opnieuw, zodat landen en weetjes in de nieuwe taal staan
-  const taalkeuze = () => `<div class="taalkeuze" role="group" aria-label="${T("taal")}">${[["nl", "NL"], ["en", "EN"]]
-    .map(([code, kort]) => `<button class="taalknop ${T.taal === code ? "actief" : ""}" data-taal="${code}" lang="${code}"
-      aria-pressed="${T.taal === code}" aria-label="${code === "nl" ? "Nederlands" : "English"}">${kort}</button>`).join("")}</div>`;
-  const voet = () => `<puzzel-banner vorm="balk" lang="${T.taal}">${taalkeuze()}</puzzel-banner>`;
+  // Taalkeuze in de voettekst: een knop met de taal, die een lijstje met alle talen opent.
+  // Wisselen gaat meteen, zodat landen en weetjes in de nieuwe taal staan
+  const voet = () => `<puzzel-banner vorm="balk" lang="${T.taal}">
+    <button class="taalknop" aria-haspopup="dialog" aria-label="${T("taal")}: ${T.naam(T.taal)}">${ico.taal}<span>${T.taal.toUpperCase()}</span></button>
+  </puzzel-banner>`;
   function opTaal() {
-    op(".taalknop", (el) => {
+    op(".taalknop", () => { Geluid.tik(); talen(); });
+  }
+  function talen() {
+    sluitKaartje();
+    open = document.createElement("div");
+    open.className = "venster";
+    open.innerHTML = `<div class="blad talen" role="dialog" aria-label="${T("taal")}">
+      <button class="rond sluit" aria-label="${T("sluiten")}">${ico.sluit}</button>
+      <h2>${ico.taal} ${T("taal")}</h2>
+      <div class="taallijst">${T.talen.map((t) => `<button class="knop taal ${t === T.taal ? "groen" : ""}" data-taal="${t}" lang="${t}"
+        aria-pressed="${t === T.taal}">${T.naam(t)}</button>`).join("")}</div>
+    </div>`;
+    document.body.appendChild(open);
+    op(".sluit", sluitKaartje, open);
+    open.addEventListener("click", (e) => { if (e.target === open) sluitKaartje(); });
+    op(".taal", (el) => {
+      sluitKaartje();
       if (el.dataset.taal === T.taal) return;
       T.wissel(el.dataset.taal);
       Geluid.tik();
       if (Opslag.speler()) thuis();
       else spelerKiezen();
-    });
+    }, open);
   }
 
   let wachters = [];

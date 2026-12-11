@@ -6,7 +6,7 @@
 (function () {
   const { LANDEN } = window.VLAG_DATA;
 
-  // Andere namen die een kind ook mag gebruiken (in het Engels: die uit countries-en.js)
+  // Andere namen die een kind ook mag gebruiken (in de andere talen: "ook" in js/data/countries-<taal>.js)
   const OOK_NL = {
     nl: ["Holland"],
     gb: ["Engeland", "Groot-Brittannië", "Brittannië", "UK"],
@@ -39,7 +39,7 @@
 
   // Maakt van een naam een "klankvorm"
   function klank(tekst) {
-    let s = String(tekst).toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z]/g, "");
+    let s = String(tekst).toLowerCase().replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z]/g, "");
     s = s
       .replace(/ij|ei|y/g, "i")
       .replace(/ie/g, "i")
@@ -72,17 +72,18 @@
 
   const ruimte = (lengte) => (lengte <= 4 ? 1 : lengte <= 8 ? 2 : 3);
 
-  // Andere namen voor hoofdsteden. Ook de Nederlandse en Engelse naam tellen allebei,
-  // en "Mexico-Stad" / "Mexico City" mag ook gewoon "Mexico" zijn.
+  // Andere namen voor hoofdsteden. De naam in elke taal van het spel telt (en hun "hsOok"),
+  // en "Mexico-Stad" / "Mexico City" / "Ciudad de México" mag ook gewoon "Mexico" zijn.
   const HS_OOK = {
     ua: ["Kiev", "Kiëv"], in: ["Delhi"], us: ["Washington"], lk: ["Kotte"], mm: ["Naypyitaw"],
     kz: ["Nur-Sultan"], va: ["Vaticaan", "Vatican"], kw: ["Koeweit", "Kuwait"]
   };
-  const EN = window.VLAG_EN?.landen || {};
+  const TALEN = Object.values(window.VLAG_TALEN || {});
   const hoofdstadNamen = (l) => {
-    const namen = [l.hoofdstad, l.hoofdstadNl, EN[l.code]?.[1], ...(HS_OOK[l.code] || [])].filter(Boolean);
+    const namen = [l.hoofdstad, l.hoofdstadNl, ...TALEN.map((d) => d.landen[l.code]?.[1]),
+      ...(HS_OOK[l.code] || []), ...TALEN.flatMap((d) => d.hsOok?.[l.code] || [])].filter(Boolean);
     for (const n of [...namen]) {
-      const kort = n.replace(/[-\s](stad|city)$/i, "");
+      const kort = n.replace(/[-\s](stad|city|stadt)$/i, "").replace(/^(ciudad|città|cidade) (de|del|di) /i, "");
       if (kort !== n) namen.push(kort);
     }
     return namen;

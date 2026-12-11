@@ -11,7 +11,7 @@
     const [naam, uitleg] = T(hs ? "spellenHs" : "spellen")[id];
     return { id, kleur, naam, uitleg, hs };
   });
-  const hoofd = () => (T.taal === "nl" ? "nl" : "en"); // voor hoofdletters (ij → IJ)
+  const hoofd = () => T.taal; // voor hoofdletters in de taal van het spel
   const MAX_LETTERS = 12;
   const WERELD = "#5468ff";
 
@@ -101,7 +101,7 @@
         onder.innerHTML = `
           <div class="raak">
             ${pip("juich")}
-            <div class="tekst"><strong>${kies(T("juich"))} ${hs ? T("hsDitIs", land.hoofdstad, T.land(land)) : T("ditIs", T.land(land))}</strong>
+            <div class="tekst"><strong>${kies(T("juich"))} ${hs ? T("hsDitIs", land.hoofdstad, land) : T("ditIs", land)}</strong>
               ${uitleg ? `<p class="spelling">${uitleg}</p>` : ""}
               <p>${dier ? land.dierWeetje : land.etenWeetje}</p></div>
             ${dier ? Teken.dier(land.dier) : Teken.eten(land.eten)}
@@ -146,24 +146,24 @@
   function keuze(vak, land, soort, isAf, raak, mis) {
     const opties = schud([land, ...afleiders(land.code, 3)]);
     vak.innerHTML = soort === "vlag"
-      ? `${pipVraagt(T("welkeVlag", T.land(land)))}
+      ? `${pipVraagt(T("welkeVlag", land))}
          <div class="keuzes vlaggen">${opties.map((o) => `<button class="optie" data-code="${o.code}" aria-label="${T("vlag")}">${vlag(o.code)}</button>`).join("")}</div>`
       : `${pipVraagt(T("vanWelkLand"))}
          <div class="lijst">${vlag(land.code, "reus wapper")}</div>
          <div class="keuzes namen">${opties.map((o) => `<button class="optie" data-code="${o.code}">${o.naam}</button>`).join("")}</div>`;
-    knoppen(vak, land, isAf, raak, mis, (o) => (soort === "vlag" ? T("vlagVan", T.land(o)) : T("bijna")));
+    knoppen(vak, land, isAf, raak, mis, (o) => (soort === "vlag" ? T("vlagVan", o) : T("bijna")));
   }
 
   // Hoofdsteden: "vlag" = bij een land de hoofdstad zoeken, "naam" = bij een hoofdstad het land
   function keuzeHs(vak, land, soort, isAf, raak, mis) {
     const opties = schud([land, ...afleiders(land.code, 3)]);
     vak.innerHTML = soort === "vlag"
-      ? `${pipVraagt(T("hsVan", T.land(land)))}
+      ? `${pipVraagt(T("hsVan", land))}
          <div class="lijst">${vlag(land.code, "reus wapper")}</div>
          <div class="keuzes namen">${opties.map((o) => `<button class="optie" data-code="${o.code}">${o.hoofdstad}</button>`).join("")}</div>`
       : `${pipVraagt(T("hsWelkLand", land.hoofdstad))}
          <div class="keuzes namen">${opties.map((o) => `<button class="optie" data-code="${o.code}">${o.naam}</button>`).join("")}</div>`;
-    knoppen(vak, land, isAf, raak, mis, (o) => (soort === "vlag" ? T("hsMis", o.hoofdstad, T.land(o)) : T("hsLandMis", T.land(o), o.hoofdstad)));
+    knoppen(vak, land, isAf, raak, mis, (o) => (soort === "vlag" ? T("hsMis", o.hoofdstad, o) : T("hsLandMis", o, o.hoofdstad)));
   }
 
   function opDeKaart(vak, onder, land, hs, isAf, raak, mis) {
@@ -182,7 +182,7 @@
       if (plekken.every((p) => afstand(p, l) > breed * 0.16)) plekken.push(l);
     }
     vak.innerHTML = `
-      ${pipVraagt(hs ? T("hsWaar", land.hoofdstad) : `${T("waarLigt", T.land(land))} ${vlag(land.code, "mini")}`)}
+      ${pipVraagt(hs ? T("hsWaar", land.hoofdstad) : `${T("waarLigt", land)} ${vlag(land.code, "mini")}`)}
       <div class="kaartvlak"></div>`;
     const vlak = vak.querySelector(".kaartvlak");
     // Hoe ver staat een plek van boven, als deel van de kaarthoogte (0 tot 1)
@@ -209,7 +209,7 @@
           const alle = lijst.map((p) => hoogte(p.code));
           onder.classList.toggle("boven", Math.min(...alle) > 1 - Math.max(...alle));
           const ander = opCode.get(code);
-          mis(hs ? T("hsKaartMis", T.land(ander), ander.hoofdstad) : T("daarLigt", T.land(ander)));
+          mis(hs ? T("hsKaartMis", ander, ander.hoofdstad) : T("daarLigt", ander));
         }
       }
     });
@@ -224,7 +224,7 @@
     const gelijk = (a, b) => a.toLocaleUpperCase(hoofd()) === b.toLocaleUpperCase(hoofd());
     let plek = 0;
     vak.innerHTML = `
-      ${pipVraagt(hs ? T("hsVan", T.land(land)) : T("hoeHeet"))}
+      ${pipVraagt(hs ? T("hsVan", land) : T("hoeHeet"))}
       <div class="lijst">${vlag(land.code, "reus wapper")}</div>
       <div class="woord">${woord.split(" ").map((stuk) => `<span class="stukje">${[...stuk]
         .map((c) => (/\p{L}/u.test(c) ? `<span class="vakje"></span>` : `<span class="teken-los">${c}</span>`)).join("")}</span>`).join("")}</div>
@@ -265,7 +265,7 @@
     let hulp = 0;
     let pogingen = 0;
     vak.innerHTML = `
-      ${pipVraagt(hs ? T("hsVan", T.land(land)) : T("welkLand"))}
+      ${pipVraagt(hs ? T("hsVan", land) : T("welkLand"))}
       <div class="lijst">${vlag(land.code, "reus wapper")}</div>
       <form class="typvak" autocomplete="off">
         <input class="typveld" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"
@@ -305,11 +305,11 @@
       const tweeling = !hs && LANDEN.find((l) => l.code !== land.code && isTweeling(l.code, land.code) && Spelling.vergelijk(tekst, l.code).goed);
       if (tweeling) {
         stop();
-        return raak(T("ookGoed", T.Land(tweeling), T.land(land)));
+        return raak(T("ookGoed", tweeling, land));
       }
       pogingen++;
       const ander = uitkomst.ander && opCode.get(uitkomst.ander);
-      mis(!ander ? T("nietGoed") : hs ? T("hsMis", ander.hoofdstad, T.land(ander)) : T("anderLand", T.Land(ander)));
+      mis(!ander ? T("nietGoed") : hs ? T("hsMis", ander.hoofdstad, ander) : T("anderLand", ander));
       if (pogingen >= 2 && hulp === 0) toonHulp();
       veld.select();
     });
