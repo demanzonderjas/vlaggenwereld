@@ -136,17 +136,18 @@ publiceren staat uit, dus live zodra goedgekeurd). Ontwikkelaar Puzzel.org 69629
 
 ## Versie 1.1.0: zes talen (11 december 2026)
 
-Klaargezet, nog **niet** ingediend:
+Op 11 december 2026 in beide winkels ingediend ter beoordeling:
 
 - **App Store:** versie 1.1.0 met build 13. Talen nl, en-US, de-DE, fr-FR, es-ES, es-MX en it,
   elk met 6 iPhone- en 6 iPad-afbeeldingen (`art/app-store/<taal>/`). Namen: Flaggenwelt: Flaggen-Quiz,
   Drapeaux du monde avec Pip, Banderas del mundo con Pip, Bandiere del mondo con Pip (de namen
   "… : Quiz" waren in de App Store al bezet door een ander account). nl en en: opsomming "In zes
-  talen" in de beschrijving en "Wat is er nieuw" ingevuld. Indienen: "Add for Review".
+  talen" in de beschrijving en "Wat is er nieuw" ingevuld. Status: Waiting for Review.
 - **Google Play:** 1.0 live sinds 8 december. Productie-release 3 (1.1.0) als concept met
   release-opmerkingen in zes talen; 2 (1.0.1) is nooit ingediend en wordt hierdoor vervangen.
   Standaardvermelding vertaald in de-DE, fr-FR, es-ES en it-IT (namen "… : Quiz"), elk met feature
-  graphic, 6 telefoon- en 6+6 tabletafbeeldingen; nl en en met de nieuwe opsomming. Opgeslagen als
-  concept; indienen via Publicatieoverzicht.
+  graphic, 6 telefoon- en 6+6 tabletafbeeldingen; nl en en met de nieuwe opsomming. Zeven wijzigingen
+  samen ingediend via Publicatieoverzicht (release en vermelding eerst via "Volgende" → "Opslaan",
+  AI-verklaring: items niet labelen). Status: wordt beoordeeld.
 - Afbeeldingen maken voor één taal: `TALEN=de BROWSER=chromium node tools/maak-schermafbeeldingen.mjs <playwright-core>`
   (BROWSER=chromium als de WebKit van die playwright-versie niet geïnstalleerd is).
